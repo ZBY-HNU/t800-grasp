@@ -1,0 +1,15 @@
+second window: 'head camera (fisheye)' (top-left, always on top)
+[  1.00 s] PERCEIVE tags=4 pos_err_mm=8.1 yaw_err_deg=0.12
+[  1.00 s] HAND_OPEN 
+[  2.00 s] RAISE 
+  wrist pose error [mm / deg]: L 0.2 / 13.44 R 0.2 / 13.44
+[  3.50 s] APPROACH 
+  wrist pose error [mm / deg]: L 38.6 / 6.60 R 39.4 / 6.65
+[  5.38 s] PREGRASP 
+  wrist pose error [mm / deg]: L 6.0 / 0.60 R 0.3 / 0.11
+[  6.68 s] GRASP 
+  wrist pose error [mm / deg]: L 4.8 / 0.06 R 7.0 / 0.14
+[  7.78 s] HAND_CLOSE 
+  tactile [N]: L thumb 0.00 index 6.35 middle 0.00 | R thumb 0.00 index 6.10 middle 0.00
+  unreachable target: 41.5 mm / 5.13 deg
+[  9.76 s] GRASP_FAILED contacts=2 reason=lift pose out of reach (>10 mm / 3 deg)

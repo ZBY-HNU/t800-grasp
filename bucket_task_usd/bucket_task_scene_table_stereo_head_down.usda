@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./bucket_task_scene_table_stereo.usda@]
+)
+
+over "World"
+{
+    over "RobotMount"
+    {
+        over "Robot"
+        {
+            over "LINK_HEAD_YAW"
+            {
+                quatf xformOp:orient = (0.9830657, 0, 0.1832535, 0)
+            }
+        }
+    }
+}

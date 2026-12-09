@@ -1,0 +1,76 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [@./stereo_vision/t800pro_odin2_stereo.usda@]
+    upAxis = "Z"
+)
+
+# Vision-localisation grasp scene:
+#   - Odin2 head stereo rig (the rig overlay also sublayers the room/lights).
+#   - Full T800 Pro standing at the original base pose, anchored to the world
+#     so the pose is stable without a balance controller.
+#   - table_3 with four 100 mm AprilTag 16h5 stickers forming a 0.40 m square
+#     in the near half of the tabletop.
+#   - No bucket / grasp target; the table is kinematic and can be re-posed by
+#     vision_grasp/randomize_table_pose.py.
+over "World"
+{
+    # Old pedestal table and bucket from the bucket task scene.
+    over "Table" (active = false)
+    {
+    }
+
+    over "BucketMount" (active = false)
+    {
+    }
+
+    over "RobotMount"
+    {
+        over "Robot" (
+            references = @./bucket_task_usd/t800pro/serial_t800pro_contact_grasp.usda@
+        )
+        {
+            over "joints"
+            {
+                over "J41_HEAD_PITCH"
+                {
+                    float drive:angular:physics:damping = 1
+                    float drive:angular:physics:stiffness = 100
+                    float drive:angular:physics:targetPosition = 21.12
+                }
+
+                # Keep the standing pose stable: LINK_BASE is fixed to the
+                # world at the same pose used by table_3_scene.usda. The legs
+                # stay active; remove this joint if a floating-base standing
+                # controller is used instead.
+                def PhysicsFixedJoint "FixedBase"
+                {
+                    rel physics:body1 = </World/RobotMount/Robot/LINK_BASE>
+                    point3f physics:localPos0 = (-0.55, 0, 1.015)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                }
+            }
+
+            # Static head-down pose for sensor capture (the same 0.3686 rad
+            # pitch used by bucket_task_scene_table_stereo_head_down.usda).
+            # When physics runs, J41_HEAD_PITCH above drives the same pose.
+            over "LINK_HEAD_YAW"
+            {
+                quatf xformOp:orient = (0.9830657, 0, 0.1832535, 0)
+            }
+        }
+    }
+
+    # table_3 lives at the same place as table_3_scene.usda (near end at x=-0.30).
+    def Xform "Table2" (
+        prepend references = @./vision_grasp/table_3_tagged.usda@
+    )
+    {
+        bool physics:kinematicEnabled = true
+        double3 xformOp:translate = (0.45, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

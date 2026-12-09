@@ -1,0 +1,61 @@
+{
+ "description": "Head pitch travel measured on the T800 on 2026-10-19. floor_pitch is the gravity direction derived from the dToF floor plane (gravity.py, independent of the encoders); commanded_rad is the J41 value sent through the panel bridge.",
+ "measured": "2026-10-19, /tmp/head_sweep2, tools/panel/head_travel_sweep.py",
+ "joint": "J41_HEAD_PITCH",
+ "joint_limits_rad": {
+  "lower": -0.523,
+  "upper": 0.523
+ },
+ "encoder_reading_rad": 0.0119,
+ "encoder_note": "J41/J42 position reported by /hardware/joint_state stayed at ~0.012 rad through the whole ladder while the floor-derived pitch changed by 0.386 rad: the encoder does not report head motion on this firmware.",
+ "ladder_ascending": [
+  {
+   "commanded_rad": 0.05,
+   "floor_pitch_mean_rad": 0.08069,
+   "samples": 5
+  },
+  {
+   "commanded_rad": 0.1,
+   "floor_pitch_mean_rad": 0.1295,
+   "samples": 4
+  },
+  {
+   "commanded_rad": 0.15,
+   "floor_pitch_mean_rad": 0.17558,
+   "samples": 4
+  },
+  {
+   "commanded_rad": 0.2,
+   "floor_pitch_mean_rad": 0.2229,
+   "samples": 4
+  },
+  {
+   "commanded_rad": 0.3,
+   "floor_pitch_mean_rad": 0.26773,
+   "samples": 4
+  },
+  {
+   "commanded_rad": 0.4,
+   "floor_pitch_mean_rad": 0.36859,
+   "samples": 5
+  },
+  {
+   "commanded_rad": 0.5,
+   "floor_pitch_mean_rad": 0.46489,
+   "samples": 3
+  }
+ ],
+ "fit": {
+  "model": "floor_pitch = gain * commanded + offset",
+  "gain": 0.81931,
+  "offset": 0.04529,
+  "residual_rms_rad": 0.01161,
+  "residual_max_rad": 0.02336,
+  "implied_max_pitch_rad": 0.4738
+ },
+ "hysteresis": {
+  "note": "descending branch read up to 0.10 rad higher than the ascending one at the same command; approach every target from one direction and allow settle time.",
+  "measured_rad": 0.1
+ },
+ "limits": "Linear model over the measured range only (0-0.50 rad commanded). It does not model head yaw, and it does not correct the hand-eye transform: it only says what pitch the kinematic chain must be fed to reproduce the observed gravity direction, and whether a derived pitch is physically reachable."
+}

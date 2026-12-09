@@ -1,0 +1,6 @@
+mujoco_sim_venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

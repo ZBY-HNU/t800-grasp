@@ -1,0 +1,1008 @@
+{
+  "LINK_BASE": [
+    {
+      "file": "LINK_BASE__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 13397
+    },
+    {
+      "file": "LINK_BASE__1.obj",
+      "color": [
+        0.0578,
+        0.0578,
+        0.0578
+      ],
+      "tris": 8670
+    }
+  ],
+  "LINK_HIP_PITCH_L": [
+    {
+      "file": "LINK_HIP_PITCH_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 100
+    },
+    {
+      "file": "LINK_HIP_PITCH_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 6910
+    },
+    {
+      "file": "LINK_HIP_PITCH_L__2.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 943
+    },
+    {
+      "file": "LINK_HIP_PITCH_L__3.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 3835
+    }
+  ],
+  "LINK_HIP_ROLL_L": [
+    {
+      "file": "LINK_HIP_ROLL_L__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1237
+    },
+    {
+      "file": "LINK_HIP_ROLL_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 2758
+    }
+  ],
+  "LINK_HIP_YAW_L": [
+    {
+      "file": "LINK_HIP_YAW_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1378
+    },
+    {
+      "file": "LINK_HIP_YAW_L__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4477
+    },
+    {
+      "file": "LINK_HIP_YAW_L__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 4695
+    }
+  ],
+  "LINK_KNEE_PITCH_L": [
+    {
+      "file": "LINK_KNEE_PITCH_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 178
+    },
+    {
+      "file": "LINK_KNEE_PITCH_L__1.obj",
+      "color": [
+        0.0076,
+        0.0076,
+        0.0082
+      ],
+      "tris": 4599
+    },
+    {
+      "file": "LINK_KNEE_PITCH_L__2.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 10662
+    },
+    {
+      "file": "LINK_KNEE_PITCH_L__3.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 3480
+    },
+    {
+      "file": "LINK_KNEE_PITCH_L__4.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 789
+    }
+  ],
+  "LINK_ANKLE_PITCH_L": [
+    {
+      "file": "LINK_ANKLE_PITCH_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 2286
+    }
+  ],
+  "LINK_ANKLE_ROLL_L": [
+    {
+      "file": "LINK_ANKLE_ROLL_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 5454
+    },
+    {
+      "file": "LINK_ANKLE_ROLL_L__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 2336
+    },
+    {
+      "file": "LINK_ANKLE_ROLL_L__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 450
+    }
+  ],
+  "LINK_HIP_PITCH_R": [
+    {
+      "file": "LINK_HIP_PITCH_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 100
+    },
+    {
+      "file": "LINK_HIP_PITCH_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 6910
+    },
+    {
+      "file": "LINK_HIP_PITCH_R__2.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 943
+    },
+    {
+      "file": "LINK_HIP_PITCH_R__3.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 3835
+    }
+  ],
+  "LINK_HIP_ROLL_R": [
+    {
+      "file": "LINK_HIP_ROLL_R__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1237
+    },
+    {
+      "file": "LINK_HIP_ROLL_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 2758
+    }
+  ],
+  "LINK_HIP_YAW_R": [
+    {
+      "file": "LINK_HIP_YAW_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1378
+    },
+    {
+      "file": "LINK_HIP_YAW_R__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4477
+    },
+    {
+      "file": "LINK_HIP_YAW_R__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 4695
+    }
+  ],
+  "LINK_KNEE_PITCH_R": [
+    {
+      "file": "LINK_KNEE_PITCH_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 178
+    },
+    {
+      "file": "LINK_KNEE_PITCH_R__1.obj",
+      "color": [
+        0.0076,
+        0.0076,
+        0.0082
+      ],
+      "tris": 4599
+    },
+    {
+      "file": "LINK_KNEE_PITCH_R__2.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 10662
+    },
+    {
+      "file": "LINK_KNEE_PITCH_R__3.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 3480
+    },
+    {
+      "file": "LINK_KNEE_PITCH_R__4.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 789
+    }
+  ],
+  "LINK_ANKLE_PITCH_R": [
+    {
+      "file": "LINK_ANKLE_PITCH_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 2288
+    }
+  ],
+  "LINK_ANKLE_ROLL_R": [
+    {
+      "file": "LINK_ANKLE_ROLL_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 5454
+    },
+    {
+      "file": "LINK_ANKLE_ROLL_R__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 2336
+    },
+    {
+      "file": "LINK_ANKLE_ROLL_R__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 450
+    }
+  ],
+  "LINK_WAIST_YAW": [
+    {
+      "file": "LINK_WAIST_YAW__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 5401
+    },
+    {
+      "file": "LINK_WAIST_YAW__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 17451
+    },
+    {
+      "file": "LINK_WAIST_YAW__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 20996
+    },
+    {
+      "file": "LINK_WAIST_YAW__3.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 10801
+    },
+    {
+      "file": "LINK_WAIST_YAW__4.obj",
+      "color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "tris": 3665
+    },
+    {
+      "file": "LINK_WAIST_YAW__5.obj",
+      "color": [
+        1.0,
+        0.2859,
+        0.0068
+      ],
+      "tris": 104
+    }
+  ],
+  "LINK_SHOULDER_PITCH_L": [
+    {
+      "file": "LINK_SHOULDER_PITCH_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4453
+    }
+  ],
+  "LINK_SHOULDER_ROLL_L": [
+    {
+      "file": "LINK_SHOULDER_ROLL_L__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4391
+    },
+    {
+      "file": "LINK_SHOULDER_ROLL_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 3080
+    }
+  ],
+  "LINK_SHOULDER_YAW_L": [
+    {
+      "file": "LINK_SHOULDER_YAW_L__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4240
+    },
+    {
+      "file": "LINK_SHOULDER_YAW_L__1.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 6125
+    }
+  ],
+  "LINK_ELBOW_PITCH_L": [
+    {
+      "file": "LINK_ELBOW_PITCH_L__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1301
+    },
+    {
+      "file": "LINK_ELBOW_PITCH_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 3663
+    },
+    {
+      "file": "LINK_ELBOW_PITCH_L__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 4743
+    }
+  ],
+  "LINK_ELBOW_YAW_L": [
+    {
+      "file": "LINK_ELBOW_YAW_L__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1043
+    },
+    {
+      "file": "LINK_ELBOW_YAW_L__1.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 14814
+    },
+    {
+      "file": "LINK_ELBOW_YAW_L__2.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 313
+    }
+  ],
+  "LINK_WRIST_PITCH_L": [
+    {
+      "file": "LINK_WRIST_PITCH_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1860
+    }
+  ],
+  "LINK_WRIST_ROLL_L": [
+    {
+      "file": "LINK_WRIST_ROLL_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 2718
+    },
+    {
+      "file": "LINK_WRIST_ROLL_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 16384
+    }
+  ],
+  "LINK_THUMB_BASE_L": [
+    {
+      "file": "LINK_THUMB_BASE_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 19122
+    }
+  ],
+  "LINK_THUMB_MID_L": [
+    {
+      "file": "LINK_THUMB_MID_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 6414
+    }
+  ],
+  "LINK_THUMB_TIP_L": [
+    {
+      "file": "LINK_THUMB_TIP_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1743
+    },
+    {
+      "file": "LINK_THUMB_TIP_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 16207
+    }
+  ],
+  "LINK_INDEX_BASE_L": [
+    {
+      "file": "LINK_INDEX_BASE_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1267
+    },
+    {
+      "file": "LINK_INDEX_BASE_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 20088
+    }
+  ],
+  "LINK_INDEX_TIP_L": [
+    {
+      "file": "LINK_INDEX_TIP_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4496
+    },
+    {
+      "file": "LINK_INDEX_TIP_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 64333
+    }
+  ],
+  "LINK_MIDDLE_BASE_L": [
+    {
+      "file": "LINK_MIDDLE_BASE_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1136
+    },
+    {
+      "file": "LINK_MIDDLE_BASE_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 20211
+    }
+  ],
+  "LINK_MIDDLE_TIP_L": [
+    {
+      "file": "LINK_MIDDLE_TIP_L__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4496
+    },
+    {
+      "file": "LINK_MIDDLE_TIP_L__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 64445
+    }
+  ],
+  "LINK_SHOULDER_PITCH_R": [
+    {
+      "file": "LINK_SHOULDER_PITCH_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4453
+    }
+  ],
+  "LINK_SHOULDER_ROLL_R": [
+    {
+      "file": "LINK_SHOULDER_ROLL_R__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4391
+    },
+    {
+      "file": "LINK_SHOULDER_ROLL_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 3080
+    }
+  ],
+  "LINK_SHOULDER_YAW_R": [
+    {
+      "file": "LINK_SHOULDER_YAW_R__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 4240
+    },
+    {
+      "file": "LINK_SHOULDER_YAW_R__1.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 6125
+    }
+  ],
+  "LINK_ELBOW_PITCH_R": [
+    {
+      "file": "LINK_ELBOW_PITCH_R__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1301
+    },
+    {
+      "file": "LINK_ELBOW_PITCH_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 3663
+    },
+    {
+      "file": "LINK_ELBOW_PITCH_R__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 4743
+    }
+  ],
+  "LINK_ELBOW_YAW_R": [
+    {
+      "file": "LINK_ELBOW_YAW_R__0.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1050
+    },
+    {
+      "file": "LINK_ELBOW_YAW_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 311
+    },
+    {
+      "file": "LINK_ELBOW_YAW_R__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 14848
+    }
+  ],
+  "LINK_WRIST_PITCH_R": [
+    {
+      "file": "LINK_WRIST_PITCH_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1860
+    }
+  ],
+  "LINK_WRIST_ROLL_R": [
+    {
+      "file": "LINK_WRIST_ROLL_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 2708
+    },
+    {
+      "file": "LINK_WRIST_ROLL_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 16372
+    }
+  ],
+  "LINK_THUMB_BASE_R": [
+    {
+      "file": "LINK_THUMB_BASE_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 19120
+    }
+  ],
+  "LINK_THUMB_MID_R": [
+    {
+      "file": "LINK_THUMB_MID_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 6407
+    }
+  ],
+  "LINK_THUMB_TIP_R": [
+    {
+      "file": "LINK_THUMB_TIP_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1753
+    },
+    {
+      "file": "LINK_THUMB_TIP_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 16216
+    }
+  ],
+  "LINK_INDEX_BASE_R": [
+    {
+      "file": "LINK_INDEX_BASE_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1127
+    },
+    {
+      "file": "LINK_INDEX_BASE_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 20222
+    }
+  ],
+  "LINK_INDEX_TIP_R": [
+    {
+      "file": "LINK_INDEX_TIP_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4502
+    },
+    {
+      "file": "LINK_INDEX_TIP_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 64571
+    }
+  ],
+  "LINK_MIDDLE_BASE_R": [
+    {
+      "file": "LINK_MIDDLE_BASE_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 1138
+    },
+    {
+      "file": "LINK_MIDDLE_BASE_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 20203
+    }
+  ],
+  "LINK_MIDDLE_TIP_R": [
+    {
+      "file": "LINK_MIDDLE_TIP_R__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 4502
+    },
+    {
+      "file": "LINK_MIDDLE_TIP_R__1.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 64650
+    }
+  ],
+  "LINK_HEAD_PITCH": [
+    {
+      "file": "LINK_HEAD_PITCH__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 788
+    }
+  ],
+  "LINK_HEAD_YAW": [
+    {
+      "file": "LINK_HEAD_YAW__0.obj",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "tris": 3449
+    },
+    {
+      "file": "LINK_HEAD_YAW__1.obj",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 11280
+    },
+    {
+      "file": "LINK_HEAD_YAW__2.obj",
+      "color": [
+        0.1282,
+        0.1282,
+        0.1282
+      ],
+      "tris": 6257
+    },
+    {
+      "file": "LINK_HEAD_YAW__3.obj",
+      "color": [
+        0.4055,
+        0.4055,
+        0.4055
+      ],
+      "tris": 12949
+    },
+    {
+      "file": "LINK_HEAD_YAW__4.obj",
+      "color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "tris": 281
+    }
+  ]
+}

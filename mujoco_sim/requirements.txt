@@ -1,0 +1,7 @@
+mujoco==3.3.7
+usd-core==26.11
+numpy==2.5.5
+scipy==1.18.1
+opencv-contrib-python==5.1.0.95
+glfw==2.11.0
+PyOpenGL==3.1.10

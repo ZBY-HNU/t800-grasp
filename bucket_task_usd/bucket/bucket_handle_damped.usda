@@ -1,0 +1,182 @@
+#usda 1.0
+(
+    defaultPrim = "bucket"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./bucket_contact_grasp.usda@]
+)
+
+over "bucket"
+{
+    # The bucket body keeps the remaining mass; the handle is a separate rigid body.
+    float physics:mass = 0.9
+
+    # Hide the original static handle visual; the moving copy lives under Handle.
+    over "handle_visual"
+    {
+        token visibility = "invisible"
+    }
+
+    # Disable the original grip collisions; the moving copies live under Handle.
+    over "collision"
+    {
+        over "grip_sleeve" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_00" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_01" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_02" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_03" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_04" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_05" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+        over "grip_wire_06" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            bool physics:collisionEnabled = false
+        }
+    }
+
+    def Xform "Handle" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.1
+        float3 physics:centerOfMass = (0, 0, 0.32)
+        float3 physics:diagonalInertia = (0.0005, 0.0005, 0.0005)
+        quatf physics:principalAxes = (1, 0, 0, 0)
+
+        def Mesh "handle_visual" (
+            prepend references = @./bucket.usd@</bucket/handle_visual>
+        )
+        {
+            rel material:binding = </bucket/Looks/handle>
+            token visibility = "inherited"
+        }
+
+        def Scope "collision"
+        {
+            def Cylinder "grip_sleeve" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_sleeve>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_00" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_00>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_01" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_01>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_02" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_02>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_03" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_03>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_04" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_04>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_05" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_05>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+
+            def Capsule "grip_wire_06" (
+                prepend references = @./bucket_contact_grasp.usda@</bucket/collision/grip_wire_06>
+            )
+            {
+                bool physics:collisionEnabled = true
+            }
+        }
+
+        def Cylinder "grip_visual" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double radius = 0.0055
+            double height = 0.07
+            token axis = "Y"
+            double3 xformOp:translate = (0, 0, 0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </bucket/Handle/Looks/grip>
+        }
+
+        def Scope "Looks"
+        {
+            def Material "grip"
+            {
+                token outputs:surface.connect = </bucket/Handle/Looks/grip/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.02, 0.02, 0.02)
+                    float inputs:metallic = 0.0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def PhysicsRevoluteJoint "HandleJoint" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </bucket>
+        rel physics:body1 = </bucket/Handle>
+        point3f physics:localPos0 = (0, 0, 0.265)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (1, 0, 0, 0)
+        quatf physics:localRot1 = (1, 0, 0, 0)
+
+        float drive:angular:physics:damping = 5
+        float drive:angular:physics:maxForce = 50
+        float drive:angular:physics:stiffness = 5
+        float drive:angular:physics:targetPosition = 0
+        float drive:angular:physics:targetVelocity = 0
+        uniform token drive:angular:physics:type = "force"
+    }
+}

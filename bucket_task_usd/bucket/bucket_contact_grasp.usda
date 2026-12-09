@@ -1,0 +1,104 @@
+#usda 1.0
+(
+    defaultPrim = "bucket"
+    subLayers = [@bucket.usd@]
+)
+
+# Handle collision matches the 11 mm sleeve and the 3 mm wire of the visible handle.
+over "bucket"
+{
+    over "collision"
+    {
+        over "handle_00" (active = false) {}
+        over "handle_01" (active = false) {}
+        over "handle_02" (active = false) {}
+        over "handle_03" (active = false) {}
+        over "handle_04" (active = false) {}
+        over "handle_05" (active = false) {}
+        over "handle_06" (active = false) {}
+        over "handle_07" (active = false) {}
+        over "handle_08" (active = false) {}
+        over "handle_09" (active = false) {}
+        over "handle_10" (active = false) {}
+        over "handle_11" (active = false) {}
+        def Cylinder "grip_sleeve" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Y"
+            double radius = 0.0055
+            double height = 0.070
+            double3 xformOp:translate = (0, 0, 0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_00" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.01
+            double3 xformOp:translate = (0, -0.125, 0.265)
+            quatf xformOp:orient = (0.7071068, 0.7071068, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_01" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.04
+            double3 xformOp:translate = (0, -0.13, 0.285)
+            quatf xformOp:orient = (1, 0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_02" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.08485281
+            double3 xformOp:translate = (0, -0.1, 0.335)
+            quatf xformOp:orient = (0.9238795, -0.3826834, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_03" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.14
+            double3 xformOp:translate = (0, 0, 0.365)
+            quatf xformOp:orient = (0.7071068, -0.7071068, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_04" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.08485281
+            double3 xformOp:translate = (0, 0.1, 0.335)
+            quatf xformOp:orient = (0.3826834, -0.9238795, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_05" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.04
+            double3 xformOp:translate = (0, 0.13, 0.285)
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+        def Capsule "grip_wire_06" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            token axis = "Z"
+            double radius = 0.0015
+            double height = 0.01
+            double3 xformOp:translate = (0, 0.125, 0.265)
+            quatf xformOp:orient = (0.7071068, 0.7071068, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            token visibility = "invisible"
+        }
+    }
+}

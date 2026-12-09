@@ -1,0 +1,59 @@
+common:
+    lid_topic:  "/livox/lidar"
+    imu_topic:  "/livox/imu"
+    con_frame: false
+    con_frame_num: 1
+    cut_frame: false
+    cut_frame_time_interval: 0.1
+    time_diff_lidar_to_imu: 0.0
+
+preprocess:
+    lidar_type: 1          # Livox CustomMsg from livox_custom_pub
+    scan_line: 4           # Mid-360: line 0..3
+    timestamp_unit: 1
+    blind: 0.5             # sim-tuned (fastlio_sim mid360_sim.yaml)
+
+mapping:
+    imu_en: true
+    extrinsic_est_en: false
+    imu_time_inte: 0.005   # sim IMU 200Hz (pose_driver IMU_HZ)
+    lidar_time_inte: 0.1   # LiDAR 10Hz
+    satu_acc: 30.0         # m/s^2 units here (acc_norm=9.81), ~3g
+    satu_gyro: 35
+    acc_norm: 9.81         # sim IMU is m/s^2 (az=-9.81 at rest, z-down)
+    lidar_meas_cov: 0.01
+    acc_cov_output: 500
+    gyr_cov_output: 1000
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    imu_meas_acc_cov: 0.1
+    imu_meas_omg_cov: 0.1
+    gyr_cov_input: 0.01
+    acc_cov_input: 0.1
+    plane_thr: 0.1
+    match_s: 81
+    # ===== NV-LIO stair-scene optimizations (fork) =====
+    normal_gate_en: true
+    normal_gate_cos: 0.707
+    degeneracy_en: true
+    degeneracy_eig_thr: 0.01
+    degeneracy_inflate: 40.0
+    ivox_grid_resolution: 2.0
+    gravity: [0.0, 0.0, -9.810]
+    gravity_init: [0.0, 0.0, -9.810]
+    extrinsic_T: [ 0.0, 0.0, 0.0 ]   # sim: lidar & imu coaxial
+    extrinsic_R: [ 1, 0, 0,
+                   0, 1, 0,
+                   0, 0, 1]
+
+odometry:
+    publish_odometry_without_downsample: false
+
+publish:
+    path_en: true
+    scan_publish_en: true
+    scan_bodyframe_pub_en: false
+
+pcd_save:
+    pcd_save_en: true
+    interval: -1

@@ -1,0 +1,527 @@
+<mujoco model="t800pro_vision_grasp">
+  <compiler angle="radian" autolimits="true" balanceinertia="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <visual>
+    <global offwidth="1280" offheight="1088"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.25 0.25 0.25" specular="0.1 0.1 0.1"/>
+    <quality shadowsize="4096"/>
+    <map znear="0.01" zfar="60"/>
+  </visual>
+  <default>
+    <default class="robot_vis"><geom contype="0" conaffinity="0" group="1"/></default>
+    <default class="shell"><geom contype="0" conaffinity="0" group="1" mass="0"/></default>
+    <default class="shell_head"><geom contype="0" conaffinity="0" group="3" mass="0"/></default>
+    <default class="head_shell"><geom contype="0" conaffinity="0" group="2"/></default>
+    <default class="deco"><geom contype="0" conaffinity="0" group="1"/></default>
+    <default class="hand"><geom contype="4" conaffinity="1" group="4" friction="1.0 0.9 0.02" solref="0.004 1"/></default>
+    <default class="foot"><geom contype="1" conaffinity="1" group="1" friction="0.9 0.8 0.02"/></default>
+    <default class="table"><geom contype="1" conaffinity="7" group="1" mass="0" friction="0.6 0.5 0.02" solref="0.004 1"/></default>
+  </default>
+  <asset>
+    <texture name="table_top" type="2d" file="assets/table_top.png"/>
+    <texture name="floor" type="2d" file="assets/floor_tile.png"/>
+    <mesh name="shell_LINK_ANKLE_PITCH_L__0" file="assets/meshes/LINK_ANKLE_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_ANKLE_PITCH_R__0" file="assets/meshes/LINK_ANKLE_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_L__0" file="assets/meshes/LINK_ANKLE_ROLL_L__0.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_L__1" file="assets/meshes/LINK_ANKLE_ROLL_L__1.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_L__2" file="assets/meshes/LINK_ANKLE_ROLL_L__2.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_R__0" file="assets/meshes/LINK_ANKLE_ROLL_R__0.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_R__1" file="assets/meshes/LINK_ANKLE_ROLL_R__1.obj"/>
+    <mesh name="shell_LINK_ANKLE_ROLL_R__2" file="assets/meshes/LINK_ANKLE_ROLL_R__2.obj"/>
+    <mesh name="shell_LINK_BASE__0" file="assets/meshes/LINK_BASE__0.obj"/>
+    <mesh name="shell_LINK_BASE__1" file="assets/meshes/LINK_BASE__1.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_L__0" file="assets/meshes/LINK_ELBOW_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_L__1" file="assets/meshes/LINK_ELBOW_PITCH_L__1.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_L__2" file="assets/meshes/LINK_ELBOW_PITCH_L__2.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_R__0" file="assets/meshes/LINK_ELBOW_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_R__1" file="assets/meshes/LINK_ELBOW_PITCH_R__1.obj"/>
+    <mesh name="shell_LINK_ELBOW_PITCH_R__2" file="assets/meshes/LINK_ELBOW_PITCH_R__2.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_L__0" file="assets/meshes/LINK_ELBOW_YAW_L__0.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_L__1" file="assets/meshes/LINK_ELBOW_YAW_L__1.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_L__2" file="assets/meshes/LINK_ELBOW_YAW_L__2.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_R__0" file="assets/meshes/LINK_ELBOW_YAW_R__0.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_R__1" file="assets/meshes/LINK_ELBOW_YAW_R__1.obj"/>
+    <mesh name="shell_LINK_ELBOW_YAW_R__2" file="assets/meshes/LINK_ELBOW_YAW_R__2.obj"/>
+    <mesh name="shell_LINK_HEAD_PITCH__0" file="assets/meshes/LINK_HEAD_PITCH__0.obj"/>
+    <mesh name="shell_LINK_HEAD_YAW__0" file="assets/meshes/LINK_HEAD_YAW__0.obj"/>
+    <mesh name="shell_LINK_HEAD_YAW__1" file="assets/meshes/LINK_HEAD_YAW__1.obj"/>
+    <mesh name="shell_LINK_HEAD_YAW__2" file="assets/meshes/LINK_HEAD_YAW__2.obj"/>
+    <mesh name="shell_LINK_HEAD_YAW__3" file="assets/meshes/LINK_HEAD_YAW__3.obj"/>
+    <mesh name="shell_LINK_HEAD_YAW__4" file="assets/meshes/LINK_HEAD_YAW__4.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_L__0" file="assets/meshes/LINK_HIP_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_L__1" file="assets/meshes/LINK_HIP_PITCH_L__1.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_L__2" file="assets/meshes/LINK_HIP_PITCH_L__2.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_L__3" file="assets/meshes/LINK_HIP_PITCH_L__3.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_R__0" file="assets/meshes/LINK_HIP_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_R__1" file="assets/meshes/LINK_HIP_PITCH_R__1.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_R__2" file="assets/meshes/LINK_HIP_PITCH_R__2.obj"/>
+    <mesh name="shell_LINK_HIP_PITCH_R__3" file="assets/meshes/LINK_HIP_PITCH_R__3.obj"/>
+    <mesh name="shell_LINK_HIP_ROLL_L__0" file="assets/meshes/LINK_HIP_ROLL_L__0.obj"/>
+    <mesh name="shell_LINK_HIP_ROLL_L__1" file="assets/meshes/LINK_HIP_ROLL_L__1.obj"/>
+    <mesh name="shell_LINK_HIP_ROLL_R__0" file="assets/meshes/LINK_HIP_ROLL_R__0.obj"/>
+    <mesh name="shell_LINK_HIP_ROLL_R__1" file="assets/meshes/LINK_HIP_ROLL_R__1.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_L__0" file="assets/meshes/LINK_HIP_YAW_L__0.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_L__1" file="assets/meshes/LINK_HIP_YAW_L__1.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_L__2" file="assets/meshes/LINK_HIP_YAW_L__2.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_R__0" file="assets/meshes/LINK_HIP_YAW_R__0.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_R__1" file="assets/meshes/LINK_HIP_YAW_R__1.obj"/>
+    <mesh name="shell_LINK_HIP_YAW_R__2" file="assets/meshes/LINK_HIP_YAW_R__2.obj"/>
+    <mesh name="shell_LINK_INDEX_BASE_L__0" file="assets/meshes/LINK_INDEX_BASE_L__0.obj"/>
+    <mesh name="shell_LINK_INDEX_BASE_L__1" file="assets/meshes/LINK_INDEX_BASE_L__1.obj"/>
+    <mesh name="shell_LINK_INDEX_BASE_R__0" file="assets/meshes/LINK_INDEX_BASE_R__0.obj"/>
+    <mesh name="shell_LINK_INDEX_BASE_R__1" file="assets/meshes/LINK_INDEX_BASE_R__1.obj"/>
+    <mesh name="shell_LINK_INDEX_TIP_L__0" file="assets/meshes/LINK_INDEX_TIP_L__0.obj"/>
+    <mesh name="shell_LINK_INDEX_TIP_L__1" file="assets/meshes/LINK_INDEX_TIP_L__1.obj"/>
+    <mesh name="shell_LINK_INDEX_TIP_R__0" file="assets/meshes/LINK_INDEX_TIP_R__0.obj"/>
+    <mesh name="shell_LINK_INDEX_TIP_R__1" file="assets/meshes/LINK_INDEX_TIP_R__1.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_L__0" file="assets/meshes/LINK_KNEE_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_L__1" file="assets/meshes/LINK_KNEE_PITCH_L__1.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_L__2" file="assets/meshes/LINK_KNEE_PITCH_L__2.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_L__3" file="assets/meshes/LINK_KNEE_PITCH_L__3.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_L__4" file="assets/meshes/LINK_KNEE_PITCH_L__4.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_R__0" file="assets/meshes/LINK_KNEE_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_R__1" file="assets/meshes/LINK_KNEE_PITCH_R__1.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_R__2" file="assets/meshes/LINK_KNEE_PITCH_R__2.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_R__3" file="assets/meshes/LINK_KNEE_PITCH_R__3.obj"/>
+    <mesh name="shell_LINK_KNEE_PITCH_R__4" file="assets/meshes/LINK_KNEE_PITCH_R__4.obj"/>
+    <mesh name="shell_LINK_MIDDLE_BASE_L__0" file="assets/meshes/LINK_MIDDLE_BASE_L__0.obj"/>
+    <mesh name="shell_LINK_MIDDLE_BASE_L__1" file="assets/meshes/LINK_MIDDLE_BASE_L__1.obj"/>
+    <mesh name="shell_LINK_MIDDLE_BASE_R__0" file="assets/meshes/LINK_MIDDLE_BASE_R__0.obj"/>
+    <mesh name="shell_LINK_MIDDLE_BASE_R__1" file="assets/meshes/LINK_MIDDLE_BASE_R__1.obj"/>
+    <mesh name="shell_LINK_MIDDLE_TIP_L__0" file="assets/meshes/LINK_MIDDLE_TIP_L__0.obj"/>
+    <mesh name="shell_LINK_MIDDLE_TIP_L__1" file="assets/meshes/LINK_MIDDLE_TIP_L__1.obj"/>
+    <mesh name="shell_LINK_MIDDLE_TIP_R__0" file="assets/meshes/LINK_MIDDLE_TIP_R__0.obj"/>
+    <mesh name="shell_LINK_MIDDLE_TIP_R__1" file="assets/meshes/LINK_MIDDLE_TIP_R__1.obj"/>
+    <mesh name="shell_LINK_SHOULDER_PITCH_L__0" file="assets/meshes/LINK_SHOULDER_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_PITCH_R__0" file="assets/meshes/LINK_SHOULDER_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_ROLL_L__0" file="assets/meshes/LINK_SHOULDER_ROLL_L__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_ROLL_L__1" file="assets/meshes/LINK_SHOULDER_ROLL_L__1.obj"/>
+    <mesh name="shell_LINK_SHOULDER_ROLL_R__0" file="assets/meshes/LINK_SHOULDER_ROLL_R__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_ROLL_R__1" file="assets/meshes/LINK_SHOULDER_ROLL_R__1.obj"/>
+    <mesh name="shell_LINK_SHOULDER_YAW_L__0" file="assets/meshes/LINK_SHOULDER_YAW_L__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_YAW_L__1" file="assets/meshes/LINK_SHOULDER_YAW_L__1.obj"/>
+    <mesh name="shell_LINK_SHOULDER_YAW_R__0" file="assets/meshes/LINK_SHOULDER_YAW_R__0.obj"/>
+    <mesh name="shell_LINK_SHOULDER_YAW_R__1" file="assets/meshes/LINK_SHOULDER_YAW_R__1.obj"/>
+    <mesh name="shell_LINK_THUMB_BASE_L__0" file="assets/meshes/LINK_THUMB_BASE_L__0.obj"/>
+    <mesh name="shell_LINK_THUMB_BASE_R__0" file="assets/meshes/LINK_THUMB_BASE_R__0.obj"/>
+    <mesh name="shell_LINK_THUMB_MID_L__0" file="assets/meshes/LINK_THUMB_MID_L__0.obj"/>
+    <mesh name="shell_LINK_THUMB_MID_R__0" file="assets/meshes/LINK_THUMB_MID_R__0.obj"/>
+    <mesh name="shell_LINK_THUMB_TIP_L__0" file="assets/meshes/LINK_THUMB_TIP_L__0.obj"/>
+    <mesh name="shell_LINK_THUMB_TIP_L__1" file="assets/meshes/LINK_THUMB_TIP_L__1.obj"/>
+    <mesh name="shell_LINK_THUMB_TIP_R__0" file="assets/meshes/LINK_THUMB_TIP_R__0.obj"/>
+    <mesh name="shell_LINK_THUMB_TIP_R__1" file="assets/meshes/LINK_THUMB_TIP_R__1.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__0" file="assets/meshes/LINK_WAIST_YAW__0.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__1" file="assets/meshes/LINK_WAIST_YAW__1.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__2" file="assets/meshes/LINK_WAIST_YAW__2.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__3" file="assets/meshes/LINK_WAIST_YAW__3.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__4" file="assets/meshes/LINK_WAIST_YAW__4.obj"/>
+    <mesh name="shell_LINK_WAIST_YAW__5" file="assets/meshes/LINK_WAIST_YAW__5.obj"/>
+    <mesh name="shell_LINK_WRIST_PITCH_L__0" file="assets/meshes/LINK_WRIST_PITCH_L__0.obj"/>
+    <mesh name="shell_LINK_WRIST_PITCH_R__0" file="assets/meshes/LINK_WRIST_PITCH_R__0.obj"/>
+    <mesh name="shell_LINK_WRIST_ROLL_L__0" file="assets/meshes/LINK_WRIST_ROLL_L__0.obj"/>
+    <mesh name="shell_LINK_WRIST_ROLL_L__1" file="assets/meshes/LINK_WRIST_ROLL_L__1.obj"/>
+    <mesh name="shell_LINK_WRIST_ROLL_R__0" file="assets/meshes/LINK_WRIST_ROLL_R__0.obj"/>
+    <mesh name="shell_LINK_WRIST_ROLL_R__1" file="assets/meshes/LINK_WRIST_ROLL_R__1.obj"/>
+    <material name="table_WhitePlastic" rgba="0.92 0.92 0.9 1" specular="0.5" shininess="0.62"/>
+    <material name="table_Aluminum" rgba="0.78 0.8 0.82 1" specular="0.95" shininess="0.7"/>
+    <material name="table_top" texture="table_top" specular="0.3" shininess="0.4"/>
+    <material name="white" rgba="0.90 0.90 0.88 1"/>
+    <material name="dark" rgba="0.13 0.13 0.15 1"/>
+    <material name="floor" texture="floor" texrepeat="22.8571 22.8571" specular="0.2" shininess="0.3" reflectance="0.05"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="8 8 0.1" material="floor" contype="1" conaffinity="1" friction="0.8 0.7 0.02"/>
+    <light name="Spot_2_2" type="spot" pos="0 0 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.432 0.252" specular="0.15 0.108 0.063" castshadow="true"/>
+    <light name="Spot_1_2" type="spot" pos="-3 0 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.582 0.558" specular="0.15 0.1455 0.1395" castshadow="false"/>
+    <light name="Spot_2_1" type="spot" pos="0 -3 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.582 0.558" specular="0.15 0.1455 0.1395" castshadow="false"/>
+    <light name="Spot_2_3" type="spot" pos="0 3 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.582 0.558" specular="0.15 0.1455 0.1395" castshadow="false"/>
+    <light name="Spot_3_2" type="spot" pos="3 0 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.582 0.558" specular="0.15 0.1455 0.1395" castshadow="false"/>
+    <light name="Spot_1_1" type="spot" pos="-3 -3 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.432 0.252" specular="0.15 0.108 0.063" castshadow="false"/>
+    <light name="Spot_1_3" type="spot" pos="-3 3 3.9" dir="0 0 -1" cutoff="32.5" exponent="1" diffuse="0.6 0.432 0.252" specular="0.15 0.108 0.063" castshadow="false"/>
+    <camera name="overview" pos="1.1 -2.6 1.7" xyaxes="0.907959 0.419058 -0 -0.131952 0.285897 0.949132" fovy="45"/>
+    <camera name="hands" pos="0 1.05 1.25" xyaxes="-0.940095 0.340913 0 -0.127402 -0.35132 0.927547" fovy="45"/>
+    <body name="table" pos="0.45 0 0" euler="0 0 0">
+      <freejoint name="table_free"/>
+      <inertial pos="0 0 0.63" mass="10" diaginertia="0.8638 3.5469 3.5439"/>
+      <geom name="Tabletop" class="table" type="box" pos="0 0 0.79" size="0.75 0.3 0.01" material="table_WhitePlastic"/>
+      <geom name="LegNearLeft" class="table" type="cylinder" pos="-0.705 -0.25 0.39" size="0.02 0.39" material="table_Aluminum"/>
+      <geom name="LegNearRight" class="table" type="cylinder" pos="-0.705 0.25 0.39" size="0.02 0.39" material="table_Aluminum"/>
+      <geom name="LegFarLeft" class="table" type="cylinder" pos="0.705 -0.25 0.39" size="0.02 0.39" material="table_Aluminum"/>
+      <geom name="LegFarRight" class="table" type="cylinder" pos="0.705 0.25 0.39" size="0.02 0.39" material="table_Aluminum"/>
+      <geom name="CrossBeamNear" class="table" type="box" pos="-0.705 0 0.76" size="0.01 0.25 0.02" material="table_Aluminum"/>
+      <geom name="CrossBeamFar" class="table" type="box" pos="0.705 0 0.76" size="0.01 0.25 0.02" material="table_Aluminum"/>
+      <geom name="tabletop_tags" class="deco" type="box" pos="0 0 0.8005" size="0.75 0.3 0.0002" material="table_top"/>
+    </body>
+    <body name="LINK_BASE" pos="-0.55 0 0.9" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="-0.0013388 3.51e-05 0.0360387" quat="0.904182 0 0 0" mass="9.6011" diaginertia="0.0333133 0.0334138 0.0525466"/>
+      <geom class="shell" type="mesh" mesh="shell_LINK_BASE__0" rgba="1 1 1 1"/>
+      <geom class="shell" type="mesh" mesh="shell_LINK_BASE__1" rgba="0.0578 0.0578 0.0578 1"/>
+      <body name="LINK_HIP_PITCH_L" pos="0 0.0791811 0.003934" quat="1 0 0 0" gravcomp="1">
+        <joint name="J00_HIP_PITCH_L" type="hinge" axis="0 0.965926 -0.258819" range="-2.879 2.181" damping="0.5" armature="0.05"/>
+        <inertial pos="0.0098348 0.0383312 -0.0947205" quat="0.929025 0 0 0" mass="3.46251" diaginertia="0.00450151 0.00799288 0.00869881"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_L__0" rgba="0.6 0.6 0.6 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_L__2" rgba="1 1 1 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_L__3" rgba="0.1282 0.1282 0.1282 1"/>
+        <body name="LINK_HIP_ROLL_L" pos="0.0046468 0.0403267 -0.107517" quat="1 0 0 0" gravcomp="1">
+          <joint name="J01_HIP_ROLL_L" type="hinge" axis="1 0 0" range="-0.2618 1.7444" damping="0.5" armature="0.05"/>
+          <inertial pos="0.0381028 0.0001842 -0.0434432" quat="0.960209 0 0 0" mass="0.967965" diaginertia="0.00183796 0.00299893 0.00341331"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_HIP_ROLL_L__0" rgba="1 1 1 1"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_HIP_ROLL_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+          <body name="LINK_HIP_YAW_L" pos="0.0095706 0 -0.0805123" quat="1 0 0 0" gravcomp="1">
+            <joint name="J02_HIP_YAW_L" type="hinge" axis="0 0 1" range="-1.4137 3.8921" damping="0.5" armature="0.05"/>
+            <inertial pos="-0.0204121 0.004978 -0.183936" quat="0.877127 0 0 0" mass="6.48078" diaginertia="0.00859809 0.0963204 0.0973907"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_L__0" rgba="0.6 0.6 0.6 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_L__1" rgba="1 1 1 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_L__2" rgba="0.1282 0.1282 0.1282 1"/>
+            <body name="LINK_KNEE_PITCH_L" pos="-0.0378129 -4.93e-05 -0.287932" quat="1 0 0 0" gravcomp="1">
+              <joint name="J03_KNEE_PITCH_L" type="hinge" axis="0 1 0" range="-0.261667 2.355" damping="0.5" armature="0.05"/>
+              <inertial pos="-0.0196837 0.0011826 -0.213911" quat="0.886548 0 0 0" mass="6.23453" diaginertia="0.0130367 0.0905823 0.0906495"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_L__0" rgba="0.6 0.6 0.6 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_L__1" rgba="0.0076 0.0076 0.0082 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_L__2" rgba="1 1 1 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_L__3" rgba="0.1282 0.1282 0.1282 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_L__4" rgba="0.4055 0.4055 0.4055 1"/>
+              <body name="LINK_ANKLE_PITCH_L" pos="-0.0027136 0 -0.438599" quat="1 0 0 0" gravcomp="1">
+                <joint name="J04_ANKLE_PITCH_L" type="hinge" axis="0 1 0" range="-0.68068 0.68068" damping="0.5" armature="0.05"/>
+                <inertial pos="-3.68e-05 0 -0.0088703" quat="0.901347 0 0 0" mass="0.144221" diaginertia="3.82726e-05 6.78274e-05 8.49e-05"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_PITCH_L__0" rgba="0.6 0.6 0.6 1"/>
+                <body name="LINK_ANKLE_ROLL_L" pos="0.0011073 0 -0.0379282" quat="1 0 0 0" gravcomp="1">
+                  <joint name="J05_ANKLE_ROLL_L" type="hinge" axis="1 0 0" range="-0.3491 0.1745" damping="0.5" armature="0.05"/>
+                  <inertial pos="-0.0007647 -0.0013492 -0.020984" quat="0.903391 0 0 0" mass="1.52349" diaginertia="0.00191463 0.00654831 0.00669667"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_L__0" rgba="0.6 0.6 0.6 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_L__1" rgba="1 1 1 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_L__2" rgba="0.1282 0.1282 0.1282 1"/>
+                  <geom class="robot_vis" type="sphere" pos="0 0 0" size="0.03" material="dark"/>
+                  <body name="LINK_FOOT_L" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+                    <joint name="J_FIXED_FOOT_L" type="hinge" axis="1 0 0"  damping="0.5" armature="0.05"/>
+                    <inertial pos="0 0 0" quat="1 0 0 0" mass="0.001" diaginertia="1e-12 1e-12 1e-12"/>
+                    <geom class="foot" type="box" pos="0.04 0 -0.0232178" size="0.13 0.055 0.0432178" material="dark"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LINK_HIP_PITCH_R" pos="0 -0.0791811 0.003934" quat="1 0 0 0" gravcomp="1">
+        <joint name="J06_HIP_PITCH_R" type="hinge" axis="0 0.965926 0.258819" range="-2.879 2.181" damping="0.5" armature="0.05"/>
+        <inertial pos="0.0098348 -0.0383312 -0.0947205" quat="0.929025 0 0 0" mass="3.46251" diaginertia="0.00450151 0.00799288 0.00869881"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_R__0" rgba="0.6 0.6 0.6 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_R__2" rgba="1 1 1 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_HIP_PITCH_R__3" rgba="0.1282 0.1282 0.1282 1"/>
+        <body name="LINK_HIP_ROLL_R" pos="0.0046468 -0.0403267 -0.107517" quat="1 0 0 0" gravcomp="1">
+          <joint name="J07_HIP_ROLL_R" type="hinge" axis="1 0 0" range="-1.7444 0.2618" damping="0.5" armature="0.05"/>
+          <inertial pos="0.0381028 -0.0001842 -0.0434432" quat="0.960209 0 0 0" mass="0.967965" diaginertia="0.00183796 0.00299893 0.00341331"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_HIP_ROLL_R__0" rgba="1 1 1 1"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_HIP_ROLL_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+          <body name="LINK_HIP_YAW_R" pos="0.0095706 0 -0.0805123" quat="1 0 0 0" gravcomp="1">
+            <joint name="J08_HIP_YAW_R" type="hinge" axis="0 0 1" range="-3.8921 1.4137" damping="0.5" armature="0.05"/>
+            <inertial pos="-0.0204121 -0.004978 -0.183936" quat="0.877127 0 0 0" mass="6.48078" diaginertia="0.00859809 0.0963204 0.0973907"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_R__0" rgba="0.6 0.6 0.6 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_R__1" rgba="1 1 1 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_HIP_YAW_R__2" rgba="0.1282 0.1282 0.1282 1"/>
+            <body name="LINK_KNEE_PITCH_R" pos="-0.0378129 4.93e-05 -0.287932" quat="1 0 0 0" gravcomp="1">
+              <joint name="J09_KNEE_PITCH_R" type="hinge" axis="0 1 0" range="-0.261667 2.355" damping="0.5" armature="0.05"/>
+              <inertial pos="-0.0196837 -0.0011826 -0.213911" quat="0.886548 0 0 0" mass="6.23453" diaginertia="0.0130367 0.0905823 0.0906495"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_R__0" rgba="0.6 0.6 0.6 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_R__1" rgba="0.0076 0.0076 0.0082 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_R__2" rgba="1 1 1 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_R__3" rgba="0.1282 0.1282 0.1282 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_KNEE_PITCH_R__4" rgba="0.4055 0.4055 0.4055 1"/>
+              <body name="LINK_ANKLE_PITCH_R" pos="-0.0027136 0 -0.438599" quat="1 0 0 0" gravcomp="1">
+                <joint name="J10_ANKLE_PITCH_R" type="hinge" axis="0 1 0" range="-0.68068 0.68068" damping="0.3" armature="0.01"/>
+                <inertial pos="-3.68e-05 0 -0.0088703" quat="0.901347 0 0 0" mass="0.144221" diaginertia="3.82726e-05 6.78274e-05 8.49e-05"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_PITCH_R__0" rgba="0.6 0.6 0.6 1"/>
+                <body name="LINK_ANKLE_ROLL_R" pos="0.0011073 0 -0.0379282" quat="1 0 0 0" gravcomp="1">
+                  <joint name="J11_ANKLE_ROLL_R" type="hinge" axis="1 0 0" range="-0.1745 0.3491" damping="0.3" armature="0.01"/>
+                  <inertial pos="-0.0007647 0.0013492 -0.020984" quat="0.903391 0 0 0" mass="1.52349" diaginertia="0.00191463 0.00654831 0.00669667"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_R__0" rgba="0.6 0.6 0.6 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_R__1" rgba="1 1 1 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ANKLE_ROLL_R__2" rgba="0.1282 0.1282 0.1282 1"/>
+                  <geom class="robot_vis" type="sphere" pos="0 0 0" size="0.03" material="dark"/>
+                  <body name="LINK_FOOT_R" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+                    <joint name="J_FIXED_FOOT_R" type="hinge" axis="1 0 0"  damping="0.5" armature="0.05"/>
+                    <inertial pos="0 0 0" quat="1 0 0 0" mass="0.001" diaginertia="1e-12 1e-12 1e-12"/>
+                    <geom class="foot" type="box" pos="0.04 0 -0.0232178" size="0.13 0.055 0.0432178" material="dark"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LINK_WAIST_YAW" pos="0 0 0.106965" quat="1 0 0 0" gravcomp="1">
+        <joint name="J12_TORSO_YAW" type="hinge" axis="0 0 1" range="-2.81 2.81" damping="0.3" armature="0.01"/>
+        <inertial pos="-0.0111503 -0.000791 0.227631" quat="0.925194 0 0 0" mass="19.3335" diaginertia="0.168682 0.211443 0.267623"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__0" rgba="0.6 0.6 0.6 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__1" rgba="1 1 1 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__2" rgba="0.1282 0.1282 0.1282 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__3" rgba="0.4055 0.4055 0.4055 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__4" rgba="0.8 0.8 0.8 1"/>
+        <geom class="shell" type="mesh" mesh="shell_LINK_WAIST_YAW__5" rgba="1 0.2859 0.0068 1"/>
+        <body name="LINK_SHOULDER_PITCH_L" pos="-0.011 0.162848 0.279685" quat="1 0 0 0" gravcomp="1">
+          <joint name="J13_SHOULDER_PITCH_L" type="hinge" axis="0 0.996779 0.0801989" range="-3.229 2.443" damping="0.3" armature="0.01"/>
+          <inertial pos="-0.0090639 0.0526849 -0.012179" quat="0.931815 0 0 0" mass="1.74937" diaginertia="0.00201606 0.0028721 0.00334264"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_PITCH_L__0" rgba="0.6 0.6 0.6 1"/>
+          <body name="LINK_SHOULDER_ROLL_L" pos="0 0.062716 -0.01544" quat="1 0 0 0" gravcomp="1">
+            <joint name="J14_SHOULDER_ROLL_L" type="hinge" axis="1 0 0" range="-0.384 2.487" damping="0.3" armature="0.01"/>
+            <inertial pos="-0.0096206 0.004525 -0.0284205" quat="0.921063 0 0 0" mass="0.622487" diaginertia="0.00118694 0.00146147 0.00192019"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_ROLL_L__0" rgba="1 1 1 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_ROLL_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+            <body name="LINK_SHOULDER_YAW_L" pos="3.5e-05 0.0085246 -0.082712" quat="1 0 0 0" gravcomp="1">
+              <joint name="J15_SHOULDER_YAW_L" type="hinge" axis="0 -0.0714974 0.997441" range="-2.618 2.618" damping="0.3" armature="0.01"/>
+              <inertial pos="0.0001229 0.0028058 -0.0886134" quat="0.89128 0 0 0" mass="2.44081" diaginertia="0.00257757 0.0112765 0.0117749"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_YAW_L__0" rgba="1 1 1 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_YAW_L__1" rgba="0.1282 0.1282 0.1282 1"/>
+              <body name="LINK_ELBOW_PITCH_L" pos="0.0018418 0.0135916 -0.150722" quat="1 0 0 0" gravcomp="1">
+                <joint name="J16_ELBOW_PITCH_L" type="hinge" axis="0 0.997441 0.0714974" range="-2.295 0.288" damping="0.3" armature="0.01"/>
+                <inertial pos="-0.0091902 0.0003287 -0.0711953" quat="0.916995 0 0 0" mass="1.24543" diaginertia="0.00131431 0.0032983 0.00339468"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_L__0" rgba="1 1 1 1"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_L__2" rgba="0.1282 0.1282 0.1282 1"/>
+                <body name="LINK_ELBOW_YAW_L" pos="-0.002164 0.0094625 -0.13202" quat="1 0 0 0" gravcomp="1">
+                  <joint name="J17_ELBOW_YAW_L" type="hinge" axis="-0.21644 -0.069803 0.9738" range="-2.618 2.618" damping="0.3" armature="0.01"/>
+                  <inertial pos="0.0125571 0.0067102 -0.0586872" quat="0.9058 0 0 0" mass="1.03251" diaginertia="0.00078679 0.00225441 0.0023893"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_L__0" rgba="1 1 1 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_L__1" rgba="0.1282 0.1282 0.1282 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_L__2" rgba="0.4055 0.4055 0.4055 1"/>
+                  <body name="LINK_WRIST_PITCH_L" pos="0.030857 0.010504 -0.13955" quat="1 0 0 0" gravcomp="1">
+                    <joint name="J18_WRIST_PITCH_L" type="hinge" axis="0 0.99744 0.071497" range="-0.436 0.436" damping="0.5" armature="0.05"/>
+                    <inertial pos="0.0007808 -0.0005527 -0.0028189" quat="0.932057 0 0 0" mass="0.0797618" diaginertia="6.88926e-06 1.41964e-05 1.43143e-05"/>
+                    <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_PITCH_L__0" rgba="0.6 0.6 0.6 1"/>
+                    <body name="LINK_WRIST_ROLL_L" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+                      <joint name="J19_WRIST_ROLL_L" type="hinge" axis="0.9763 -0.015475 0.21589" range="-1.047 0.611" damping="0.5" armature="0.05"/>
+                      <inertial pos="0.0103543 -0.0012991 -0.0689484" quat="0.887064 0 0 0" mass="0.259005" diaginertia="0.000122052 0.000248376 0.000323672"/>
+                      <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_ROLL_L__0" rgba="0.6 0.6 0.6 1"/>
+                      <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_ROLL_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                      <geom class="hand" type="box" pos="0.017 0 -0.062" size="0.032 0.020 0.040"/>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.027092 -0.0036291 -0.044807" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.027092 -0.0036291 -0.044807" size="0.011"/>
+                      <body name="LINK_THUMB_BASE_L" pos="0.027092 -0.0036291 -0.044807" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J20_THUMB_BASE_L" type="hinge" axis="-0.216 -0.0059881 0.97638" range="-2.007 0" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0057839 0.0005845 -0.0020926" quat="0.934353 0 0 0" mass="0.120801" diaginertia="2.72595e-05 3.53533e-05 4.20873e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_BASE_L__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.032401 -0.0006589 0.0072837" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.032401 -0.0006589 0.0072837" size="0.011"/>
+                        <body name="LINK_THUMB_MID_L" pos="0.032401 -0.0006589 0.0072837" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J21_THUMB_MID_L" type="hinge" axis="0.013817 0.99986 0.0091887" range="0 1.5708" damping="0.3" armature="0.01"/>
+                          <inertial pos="0.0138732 -0.0001589 0.0037788" quat="0.905589 0 0 0" mass="0.0998978" diaginertia="7.45305e-06 2.70827e-05 2.72643e-05"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_MID_L__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0.028313 -0.0004202 0.0062609" size="0.011"/>
+                          <geom class="hand" type="sphere" pos="0.028313 -0.0004202 0.0062609" size="0.011"/>
+                          <body name="LINK_THUMB_TIP_L" pos="0.028313 -0.0004202 0.0062609" quat="1 0 0 0" gravcomp="1">
+                            <joint name="J22_THUMB_TIP_L" type="hinge" axis="0.013817 0.99986 0.0091887" range="0 1.5708" damping="0.3" armature="0.01"/>
+                            <inertial pos="0.0183223 -0.0013561 0.0050551" quat="0.907851 0 0 0" mass="0.0276245" diaginertia="3.07783e-06 7.38048e-06 8.24169e-06"/>
+                            <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_TIP_L__0" rgba="0.6 0.6 0.6 1"/>
+                            <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_TIP_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                            <geom class="hand" type="capsule" fromto="0 0 0 0.04 0 0" size="0.011"/>
+                          </body>
+                        </body>
+                      </body>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.037772 -0.0033483 -0.091423" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.037772 -0.0033483 -0.091423" size="0.011"/>
+                      <body name="LINK_INDEX_BASE_L" pos="0.037772 -0.0033483 -0.091423" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J23_INDEX_BASE_L" type="hinge" axis="0.9763 -0.015475 0.21589" range="-1.6929 0" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0055254 0.0012293 -0.0262149" quat="0.904792 0 0 0" mass="0.0753739" diaginertia="8.85428e-06 2.4531e-05 2.62147e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_BASE_L__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_BASE_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.0086389 0.0002395 -0.039055" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.0086389 0.0002395 -0.039055" size="0.011"/>
+                        <body name="LINK_INDEX_TIP_L" pos="0.0086389 0.0002395 -0.039055" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J24_INDEX_TIP_L" type="hinge" axis="0.9763 -0.015475 0.21589" range="-1.85 0" damping="0.3" armature="0.01"/>
+                          <inertial pos="0.0017044 0.0024912 -0.0162507" quat="0.899504 0 0 0" mass="0.0322173" diaginertia="3.67414e-06 8.18149e-06 9.64437e-06"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_TIP_L__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_TIP_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0 0 -0.042" size="0.016"/>
+                        </body>
+                      </body>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.0036017 -0.0028067 -0.098979" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.0036017 -0.0028067 -0.098979" size="0.011"/>
+                      <body name="LINK_MIDDLE_BASE_L" pos="0.0036017 -0.0028067 -0.098979" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J25_MIDDLE_BASE_L" type="hinge" axis="0.9763 -0.015475 0.21589" range="-1.6929 0" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0055251 0.0012293 -0.0262149" quat="0.904792 0 0 0" mass="0.0753739" diaginertia="8.85428e-06 2.4531e-05 2.62147e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_BASE_L__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_BASE_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.0086373 0.0002396 -0.039056" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.0086373 0.0002396 -0.039056" size="0.011"/>
+                        <body name="LINK_MIDDLE_TIP_L" pos="0.0086373 0.0002396 -0.039056" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J26_MIDDLE_TIP_L" type="hinge" axis="0.9763 -0.015475 0.21589" range="-1.85 0" damping="0.3" armature="0.01"/>
+                          <inertial pos="0.0041609 0.0025034 -0.0156521" quat="0.89917 0 0 0" mass="0.0322698" diaginertia="3.67723e-06 8.27725e-06 9.74551e-06"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_TIP_L__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_TIP_L__1" rgba="0.4055 0.4055 0.4055 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0 0 -0.042" size="0.011"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="LINK_SHOULDER_PITCH_R" pos="-0.011 -0.162848 0.279685" quat="1 0 0 0" gravcomp="1">
+          <joint name="J27_SHOULDER_PITCH_R" type="hinge" axis="0 0.996779 -0.0801989" range="-3.229 2.443" damping="0.3" armature="0.01"/>
+          <inertial pos="-0.0090639 -0.0526849 -0.012179" quat="0.931815 0 0 0" mass="1.74937" diaginertia="0.00201606 0.0028721 0.00334264"/>
+          <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_PITCH_R__0" rgba="0.6 0.6 0.6 1"/>
+          <body name="LINK_SHOULDER_ROLL_R" pos="0 -0.062716 -0.01544" quat="1 0 0 0" gravcomp="1">
+            <joint name="J28_SHOULDER_ROLL_R" type="hinge" axis="1 0 0" range="-2.487 0.384" damping="0.3" armature="0.01"/>
+            <inertial pos="-0.0096206 -0.004525 -0.0284205" quat="0.921063 0 0 0" mass="0.622487" diaginertia="0.00118694 0.00146147 0.00192019"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_ROLL_R__0" rgba="1 1 1 1"/>
+            <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_ROLL_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+            <body name="LINK_SHOULDER_YAW_R" pos="3.5e-05 -0.0085246 -0.082712" quat="1 0 0 0" gravcomp="1">
+              <joint name="J29_SHOULDER_YAW_R" type="hinge" axis="0 0.0714974 0.997441" range="-2.618 2.618" damping="0.3" armature="0.01"/>
+              <inertial pos="0.0001229 -0.0028058 -0.0886134" quat="0.89128 0 0 0" mass="2.44081" diaginertia="0.00257757 0.0112765 0.0117749"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_YAW_R__0" rgba="1 1 1 1"/>
+              <geom class="shell" type="mesh" mesh="shell_LINK_SHOULDER_YAW_R__1" rgba="0.1282 0.1282 0.1282 1"/>
+              <body name="LINK_ELBOW_PITCH_R" pos="0.0018418 -0.0135916 -0.150722" quat="1 0 0 0" gravcomp="1">
+                <joint name="J30_ELBOW_PITCH_R" type="hinge" axis="0 0.997441 -0.0714974" range="-2.295 0.288" damping="0.3" armature="0.01"/>
+                <inertial pos="-0.0091902 -0.0003287 -0.0711953" quat="0.916995 0 0 0" mass="1.24543" diaginertia="0.00131431 0.0032983 0.00339468"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_R__0" rgba="1 1 1 1"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_PITCH_R__2" rgba="0.1282 0.1282 0.1282 1"/>
+                <body name="LINK_ELBOW_YAW_R" pos="-0.002164 -0.0094625 -0.13202" quat="1 0 0 0" gravcomp="1">
+                  <joint name="J31_ELBOW_YAW_R" type="hinge" axis="-0.21644 0.069803 0.9738" range="-2.618 2.618" damping="0.3" armature="0.01"/>
+                  <inertial pos="0.0125571 -0.0067102 -0.0586872" quat="0.9058 0 0 0" mass="1.03251" diaginertia="0.00078679 0.00225441 0.0023893"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_R__0" rgba="1 1 1 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                  <geom class="shell" type="mesh" mesh="shell_LINK_ELBOW_YAW_R__2" rgba="0.1282 0.1282 0.1282 1"/>
+                  <body name="LINK_WRIST_PITCH_R" pos="0.030857 -0.010504 -0.13955" quat="1 0 0 0" gravcomp="1">
+                    <joint name="J32_WRIST_PITCH_R" type="hinge" axis="0 0.99744 -0.071497" range="-0.436 0.436" damping="0.5" armature="0.05"/>
+                    <inertial pos="0.0007808 0.0005527 -0.0028189" quat="0.932057 0 0 0" mass="0.0797618" diaginertia="6.88926e-06 1.41964e-05 1.43143e-05"/>
+                    <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_PITCH_R__0" rgba="0.6 0.6 0.6 1"/>
+                    <body name="LINK_WRIST_ROLL_R" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+                      <joint name="J33_WRIST_ROLL_R" type="hinge" axis="0.9763 0.015475 0.21589" range="-0.611 1.047" damping="0.5" armature="0.05"/>
+                      <inertial pos="0.0103543 0.0012991 -0.0689484" quat="0.887064 0 0 0" mass="0.259005" diaginertia="0.000122052 0.000248376 0.000323672"/>
+                      <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_ROLL_R__0" rgba="0.6 0.6 0.6 1"/>
+                      <geom class="shell" type="mesh" mesh="shell_LINK_WRIST_ROLL_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                      <geom class="hand" type="box" pos="0.017 0 -0.062" size="0.032 0.020 0.040"/>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.027092 0.0036291 -0.044807" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.027092 0.0036291 -0.044807" size="0.011"/>
+                      <body name="LINK_THUMB_BASE_R" pos="0.027092 0.0036291 -0.044807" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J34_THUMB_BASE_R" type="hinge" axis="-0.216 0.0059881 0.97638" range="0 2.007" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0057839 -0.0005845 -0.0020926" quat="0.934353 0 0 0" mass="0.120801" diaginertia="2.72595e-05 3.53533e-05 4.20873e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_BASE_R__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.032401 0.0006589 0.0072837" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.032401 0.0006589 0.0072837" size="0.011"/>
+                        <body name="LINK_THUMB_MID_R" pos="0.032401 0.0006589 0.0072837" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J35_THUMB_MID_R" type="hinge" axis="-0.013817 0.99986 -0.0091887" range="0 1.5708" damping="0.3" armature="0.01"/>
+                          <inertial pos="0.0138732 0.0001589 0.0037788" quat="0.905589 0 0 0" mass="0.0998978" diaginertia="7.45305e-06 2.70827e-05 2.72643e-05"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_MID_R__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0.028313 0.0004202 0.0062609" size="0.011"/>
+                          <geom class="hand" type="sphere" pos="0.028313 0.0004202 0.0062609" size="0.011"/>
+                          <body name="LINK_THUMB_TIP_R" pos="0.028313 0.0004202 0.0062609" quat="1 0 0 0" gravcomp="1">
+                            <joint name="J36_THUMB_TIP_R" type="hinge" axis="-0.013817 0.99986 -0.0091887" range="0 1.5708" damping="0.3" armature="0.01"/>
+                            <inertial pos="0.0183223 0.0013561 0.0050551" quat="0.907851 0 0 0" mass="0.0276245" diaginertia="3.07783e-06 7.38048e-06 8.24169e-06"/>
+                            <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_TIP_R__0" rgba="0.6 0.6 0.6 1"/>
+                            <geom class="shell" type="mesh" mesh="shell_LINK_THUMB_TIP_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                            <geom class="hand" type="capsule" fromto="0 0 0 0.04 0 0" size="0.011"/>
+                          </body>
+                        </body>
+                      </body>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.037772 0.0033483 -0.091423" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.037772 0.0033483 -0.091423" size="0.011"/>
+                      <body name="LINK_INDEX_BASE_R" pos="0.037772 0.0033483 -0.091423" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J37_INDEX_BASE_R" type="hinge" axis="0.9763 0.015475 0.21589" range="0 1.6929" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0055254 -0.0012293 -0.0262149" quat="0.904792 0 0 0" mass="0.0753739" diaginertia="8.85428e-06 2.4531e-05 2.62147e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_BASE_R__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_BASE_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.0086389 -0.0002395 -0.039055" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.0086389 -0.0002395 -0.039055" size="0.011"/>
+                        <body name="LINK_INDEX_TIP_R" pos="0.0086389 -0.0002395 -0.039055" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J38_INDEX_TIP_R" type="hinge" axis="0.9763 0.015475 0.21589" range="0 1.85" damping="0.3" armature="0.01"/>
+                          <inertial pos="0.0017044 -0.0024912 -0.0162507" quat="0.899504 0 0 0" mass="0.0322173" diaginertia="3.67414e-06 8.18149e-06 9.64437e-06"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_TIP_R__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_INDEX_TIP_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0 0 -0.042" size="0.016"/>
+                        </body>
+                      </body>
+                      <geom class="hand" type="capsule" fromto="0 0 0 0.0036017 0.0028067 -0.098979" size="0.011"/>
+                      <geom class="hand" type="sphere" pos="0.0036017 0.0028067 -0.098979" size="0.011"/>
+                      <body name="LINK_MIDDLE_BASE_R" pos="0.0036017 0.0028067 -0.098979" quat="1 0 0 0" gravcomp="1">
+                        <joint name="J39_MIDDLE_BASE_R" type="hinge" axis="0.9763 0.015475 0.21589" range="0 1.6929" damping="0.3" armature="0.01"/>
+                        <inertial pos="0.0055251 -0.0012293 -0.0262149" quat="0.904792 0 0 0" mass="0.0753739" diaginertia="8.85428e-06 2.4531e-05 2.62147e-05"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_BASE_R__0" rgba="0.6 0.6 0.6 1"/>
+                        <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_BASE_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                        <geom class="hand" type="capsule" fromto="0 0 0 0.0086373 -0.0002396 -0.039056" size="0.011"/>
+                        <geom class="hand" type="sphere" pos="0.0086373 -0.0002396 -0.039056" size="0.011"/>
+                        <body name="LINK_MIDDLE_TIP_R" pos="0.0086373 -0.0002396 -0.039056" quat="1 0 0 0" gravcomp="1">
+                          <joint name="J40_MIDDLE_TIP_R" type="hinge" axis="0.9763 0.015475 0.21589" range="0 1.85" damping="0.5" armature="0.05"/>
+                          <inertial pos="0.0041609 -0.0025034 -0.0156521" quat="0.89917 0 0 0" mass="0.0322698" diaginertia="3.67723e-06 8.27725e-06 9.74551e-06"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_TIP_R__0" rgba="0.6 0.6 0.6 1"/>
+                          <geom class="shell" type="mesh" mesh="shell_LINK_MIDDLE_TIP_R__1" rgba="0.4055 0.4055 0.4055 1"/>
+                          <geom class="hand" type="capsule" fromto="0 0 0 0 0 -0.042" size="0.011"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="LINK_HEAD_PITCH" pos="-0.0113 0 0.386853" quat="1 0 0 0" gravcomp="1">
+          <joint name="J41_HEAD_PITCH" type="hinge" axis="0 1 0" range="-0.523 0.523" damping="0.5" armature="0.05"/>
+          <inertial pos="0.0036925 8.21e-05 0.0489158" quat="0.936871 0 0 0" mass="0.989478" diaginertia="0.00130848 0.00249569 0.00252142"/>
+          <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_PITCH__0" rgba="0.6 0.6 0.6 1"/>
+          <body name="LINK_HEAD_YAW" pos="0 0 0.0400713" quat="1 0 0 0" gravcomp="1">
+            <joint name="J42_HEAD_YAW" type="hinge" axis="0 0 1" range="-1.222 1.222" damping="0.5" armature="0.05"/>
+            <inertial pos="0.0284863 4.17e-05 0.0858035" quat="0.947576 0 0 0" mass="1.88807" diaginertia="0.00682828 0.0098627 0.0104871"/>
+                <camera name="head_cam" pos="0.103789 0.0335417 0.0721494" quat="0.552637 0.45206 -0.436636 -0.547342" fovy="125.53" resolution="1280 1088"/>
+            <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_YAW__0" rgba="0.6 0.6 0.6 1"/>
+            <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_YAW__1" rgba="1 1 1 1"/>
+            <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_YAW__2" rgba="0.1282 0.1282 0.1282 1"/>
+            <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_YAW__3" rgba="0.4055 0.4055 0.4055 1"/>
+            <geom class="shell_head" type="mesh" mesh="shell_LINK_HEAD_YAW__4" rgba="0.8 0.8 0.8 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_J00_HIP_PITCH_L" joint="J00_HIP_PITCH_L" kp="4000" kv="150" forcerange="-415.0 415.0" ctrlrange="-2.879 2.181"/>
+    <position name="act_J01_HIP_ROLL_L" joint="J01_HIP_ROLL_L" kp="4000" kv="150" forcerange="-370.0 370.0" ctrlrange="-0.2618 1.7444"/>
+    <position name="act_J02_HIP_YAW_L" joint="J02_HIP_YAW_L" kp="4000" kv="150" forcerange="-222.0 222.0" ctrlrange="-1.4137 3.8921"/>
+    <position name="act_J03_KNEE_PITCH_L" joint="J03_KNEE_PITCH_L" kp="4000" kv="150" forcerange="-415.0 415.0" ctrlrange="-0.261667 2.355"/>
+    <position name="act_J04_ANKLE_PITCH_L" joint="J04_ANKLE_PITCH_L" kp="4000" kv="150" forcerange="-160.0 160.0" ctrlrange="-0.68068 0.68068"/>
+    <position name="act_J05_ANKLE_ROLL_L" joint="J05_ANKLE_ROLL_L" kp="4000" kv="150" forcerange="-160.0 160.0" ctrlrange="-0.3491 0.1745"/>
+    <position name="act_J06_HIP_PITCH_R" joint="J06_HIP_PITCH_R" kp="4000" kv="150" forcerange="-415.0 415.0" ctrlrange="-2.879 2.181"/>
+    <position name="act_J07_HIP_ROLL_R" joint="J07_HIP_ROLL_R" kp="4000" kv="150" forcerange="-370.0 370.0" ctrlrange="-1.7444 0.2618"/>
+    <position name="act_J08_HIP_YAW_R" joint="J08_HIP_YAW_R" kp="4000" kv="150" forcerange="-222.0 222.0" ctrlrange="-3.8921 1.4137"/>
+    <position name="act_J09_KNEE_PITCH_R" joint="J09_KNEE_PITCH_R" kp="4000" kv="150" forcerange="-415.0 415.0" ctrlrange="-0.261667 2.355"/>
+    <position name="act_J10_ANKLE_PITCH_R" joint="J10_ANKLE_PITCH_R" kp="4000" kv="150" forcerange="-160.0 160.0" ctrlrange="-0.68068 0.68068"/>
+    <position name="act_J11_ANKLE_ROLL_R" joint="J11_ANKLE_ROLL_R" kp="4000" kv="150" forcerange="-160.0 160.0" ctrlrange="-0.1745 0.3491"/>
+    <position name="act_J12_TORSO_YAW" joint="J12_TORSO_YAW" kp="2000" kv="100" forcerange="-222.0 222.0" ctrlrange="-2.81 2.81"/>
+    <position name="act_J13_SHOULDER_PITCH_L" joint="J13_SHOULDER_PITCH_L" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-3.229 2.443"/>
+    <position name="act_J14_SHOULDER_ROLL_L" joint="J14_SHOULDER_ROLL_L" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-0.384 2.487"/>
+    <position name="act_J15_SHOULDER_YAW_L" joint="J15_SHOULDER_YAW_L" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-2.618 2.618"/>
+    <position name="act_J16_ELBOW_PITCH_L" joint="J16_ELBOW_PITCH_L" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-2.295 0.288"/>
+    <position name="act_J17_ELBOW_YAW_L" joint="J17_ELBOW_YAW_L" kp="1500" kv="25" forcerange="-52.0 52.0" ctrlrange="-2.618 2.618"/>
+    <position name="act_J18_WRIST_PITCH_L" joint="J18_WRIST_PITCH_L" kp="120" kv="4" forcerange="-5.0 5.0" ctrlrange="-0.436 0.436"/>
+    <position name="act_J19_WRIST_ROLL_L" joint="J19_WRIST_ROLL_L" kp="120" kv="4" forcerange="-5.0 5.0" ctrlrange="-1.047 0.611"/>
+    <position name="act_J20_THUMB_BASE_L" joint="J20_THUMB_BASE_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="-2.007 0"/>
+    <position name="act_J21_THUMB_MID_L" joint="J21_THUMB_MID_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.5708"/>
+    <position name="act_J22_THUMB_TIP_L" joint="J22_THUMB_TIP_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.5708"/>
+    <position name="act_J23_INDEX_BASE_L" joint="J23_INDEX_BASE_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="-1.6929 0"/>
+    <position name="act_J24_INDEX_TIP_L" joint="J24_INDEX_TIP_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="-1.85 0"/>
+    <position name="act_J25_MIDDLE_BASE_L" joint="J25_MIDDLE_BASE_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="-1.6929 0"/>
+    <position name="act_J26_MIDDLE_TIP_L" joint="J26_MIDDLE_TIP_L" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="-1.85 0"/>
+    <position name="act_J27_SHOULDER_PITCH_R" joint="J27_SHOULDER_PITCH_R" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-3.229 2.443"/>
+    <position name="act_J28_SHOULDER_ROLL_R" joint="J28_SHOULDER_ROLL_R" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-2.487 0.384"/>
+    <position name="act_J29_SHOULDER_YAW_R" joint="J29_SHOULDER_YAW_R" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-2.618 2.618"/>
+    <position name="act_J30_ELBOW_PITCH_R" joint="J30_ELBOW_PITCH_R" kp="1500" kv="25" forcerange="-160.0 160.0" ctrlrange="-2.295 0.288"/>
+    <position name="act_J31_ELBOW_YAW_R" joint="J31_ELBOW_YAW_R" kp="1500" kv="25" forcerange="-52.0 52.0" ctrlrange="-2.618 2.618"/>
+    <position name="act_J32_WRIST_PITCH_R" joint="J32_WRIST_PITCH_R" kp="120" kv="4" forcerange="-5.0 5.0" ctrlrange="-0.436 0.436"/>
+    <position name="act_J33_WRIST_ROLL_R" joint="J33_WRIST_ROLL_R" kp="120" kv="4" forcerange="-5.0 5.0" ctrlrange="-0.611 1.047"/>
+    <position name="act_J34_THUMB_BASE_R" joint="J34_THUMB_BASE_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 2.007"/>
+    <position name="act_J35_THUMB_MID_R" joint="J35_THUMB_MID_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.5708"/>
+    <position name="act_J36_THUMB_TIP_R" joint="J36_THUMB_TIP_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.5708"/>
+    <position name="act_J37_INDEX_BASE_R" joint="J37_INDEX_BASE_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.6929"/>
+    <position name="act_J38_INDEX_TIP_R" joint="J38_INDEX_TIP_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.85"/>
+    <position name="act_J39_MIDDLE_BASE_R" joint="J39_MIDDLE_BASE_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.6929"/>
+    <position name="act_J40_MIDDLE_TIP_R" joint="J40_MIDDLE_TIP_R" kp="3.0" kv="0.06" forcerange="-1.1 1.1" ctrlrange="0 1.85"/>
+    <position name="act_J41_HEAD_PITCH" joint="J41_HEAD_PITCH" kp="3.0" kv="0.06" forcerange="-52.0 52.0" ctrlrange="-0.523 0.523"/>
+    <position name="act_J42_HEAD_YAW" joint="J42_HEAD_YAW" kp="3.0" kv="0.06" forcerange="-52.0 52.0" ctrlrange="-1.222 1.222"/>
+  </actuator>
+</mujoco>

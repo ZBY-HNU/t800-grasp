@@ -1,0 +1,49 @@
+{
+  "urdf_sha256": "f92a8206d33f2b7c4b66163366443fa8247cc9bd916de7259c647e06c82126f6",
+  "base_frame": "LINK_WAIST_YAW",
+  "head_frame": "LINK_HEAD_YAW",
+  "joints": [
+    {
+      "name": "J41_HEAD_PITCH",
+      "type": "revolute",
+      "xyz": [
+        -0.0113,
+        0.0,
+        0.3868533
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -0.523,
+      "upper": 0.523
+    },
+    {
+      "name": "J42_HEAD_YAW",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0400713
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lower": -1.222,
+      "upper": 1.222
+    }
+  ]
+}

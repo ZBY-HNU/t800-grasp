@@ -1,0 +1,10 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @./bucket_task_scene_table.usda@,
+        @../stereo_vision/t800pro_odin2_stereo.usda@
+    ]
+)

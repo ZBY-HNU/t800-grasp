@@ -1,0 +1,20 @@
+  saved output_hook\0_wait_overview.png
+[  1.00 s] PERCEIVE tags=4 pos_err_mm=8.1 yaw_err_deg=0.12
+  saved output_hook\1_perceive_overview.png
+[  1.00 s] HAND_OPEN 
+[  2.00 s] RAISE 
+  wrist pose error [mm / deg]: L 0.2 / 13.41 R 0.2 / 13.41
+[  4.50 s] APPROACH 
+  wrist pose error [mm / deg]: L 0.1 / 11.80 R 0.1 / 11.68
+[  6.80 s] PREGRASP 
+  wrist pose error [mm / deg]: L 0.1 / 1.59 R 0.0 / 0.73
+  saved output_hook\2_pregrasp_overview.png
+[  8.80 s] GRASP 
+  wrist pose error [mm / deg]: L 0.1 / 0.02 R 0.1 / 0.02
+  saved output_hook\3_grasp_overview.png
+[ 10.40 s] HAND_CLOSE 
+[ 13.70 s] LIFT grasped_end_z=0.8000 contacts=4
+  wrist pose error [mm / deg]: L 0.1 / 6.02 R 0.1 / 5.08
+  saved output_hook\4_lift_overview.png
+[ 17.44 s] DONE grasped_end_z=0.8000->0.8000 end_rise_m=-0.000 wrist_err=L:0.1mm/6.01deg R:0.1mm/5.08deg
+  saved output_hook\5_done_overview.png

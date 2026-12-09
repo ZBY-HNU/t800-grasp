@@ -1,0 +1,151 @@
+# Real T800 Pro perception snapshot, captured read-only on 2026-11-27.
+# No robot configuration, service or state was modified; only cat/ros2 echo/hz/
+# node list and curl were used, and these files were copied to this workstation.
+meta:
+  captured_at: "2026-11-27"
+  application_unit:
+    ip: 192.168.0.162
+    user: ubuntu
+    hardware: "Jetson AGX Orin"
+  motion_unit:
+    ip: 192.168.0.163
+    note: "Head feedback only (HTTP /head); no motion command was sent."
+  directory_layout:
+    calibration/t800_bucket_vision_v2: "Exported perception + calibration files from /home/ubuntu/t800_bucket_vision_v2"
+    calibration/t800_odin: "Exported Odin bridge helper"
+    calibration/run_odin330.sh: "Exported driver launcher (backup install path)"
+    runtime: "Values observed on the live system (this file and camera_info YAMLs)"
+
+ros:
+  distro: humble
+  domain_id: 69
+  rmw_implementation: rmw_cyclonedds_cpp
+  ros_localhost_only: 0
+
+driver:
+  node: /odin_driver_P060300004
+  package: odin_ros_driver_rev1
+  launch: "ros2 launch odin_ros_driver_rev1 driver.launch.py start_rviz:=false"
+  install_prefix: /home/ubuntu/odin_latest
+  systemd_unit: t800-odin.service
+  systemd_exec: /bin/bash /home/ubuntu/t800_services/start_odin.sh
+  params:
+    confidence_threshold: 7
+    device_mode: normal
+    discovery_timeout_ms: 2000
+    enable_image0: true
+    enable_image1: true
+    enable_imu: true
+    enable_odom_hf: true
+    enable_odom_lf: true
+    enable_raw_point: true
+    enable_row_filter: false
+    enable_slam_point: true
+    enable_tf: true
+    filter_adaptive_cdf_percentile: -1
+    filter_adaptive_outdoor_thr: -1
+    filter_confidence_threshold: -1
+    filter_range_min_depth: -1
+    gray_image_frame_id: lidar
+    image2_frame_id: camera1
+    image_format: mjpeg
+    image_fps: 0
+    image_frame_id: camera0
+    image_height: 0
+    image_width: 0
+    imu_frame_id: imu
+    log_level: 1
+    min_row: 0
+    odom_frame_id: odom
+    raw_frame_id: lidar
+    sensor_mode: -1
+    slam_frame_id: odom
+    tf_publish_rate: 0.0
+    topic_prefix: manifold
+
+camera:
+  sensor: Odin2 (O2S-P060300004)
+  native_stream: {width: 640, height: 544, format: mjpeg, fps: 30.0}
+  # camera_info publishes K/P at 640x544 and an equidistant D; the perception
+  # node uses the factory FishPoly coefficients instead.
+  factory_model: FishPoly
+  factory_calibration: calibration/t800_bucket_vision_v2/factory_camera.yaml
+  factory_entries: [cam_0_640_544, cam_1_640_544]
+  baseline_m: 0.050649
+  camera_info_files:
+    camera0: runtime/camera0_camera_info.yaml
+    camera1: runtime/camera1_camera_info.yaml
+
+topics_observed:
+  - {name: /manifold/ODIN2/device0/camera0/compressed, rate_hz: 30.55}
+  - {name: /manifold/ODIN2/device0/camera1/compressed, rate_hz: 30.85}
+  - {name: /manifold/ODIN2/device0/cloud/raw, rate_hz: 10.25}
+  - {name: /manifold/ODIN2/device0/imu, rate_hz: 401.0}
+
+nodes_observed:
+  - /dashboard_node
+  - /data_recorder
+  - /foxglove_bridge
+  - /odin_driver_P060300004
+  - /odin_hotplug_manager
+  - /odin_param_reader
+  - /opencv_undistort
+  - /postprocess
+  - /robot_manager
+  - /system_monitor
+  - /table_board_camera
+
+perception_node:
+  name: /table_board_camera
+  command: "python3 table_board_camera.py --assets /home/ubuntu/t800_bucket_vision_v2 --head-url http://192.168.0.163:18778/head --fixed-tag-id 1 --supersample 1"
+  subscribes:
+    - /manifold/ODIN2/device0/camera0/compressed
+    - /manifold/ODIN2/device0/cloud/raw
+  publishes:
+    - /t800/bucket_camera/apriltag
+  uses_lidar: false
+  depth_note: "No 2D depth image. Only dToF cloud/raw at ~10 Hz; enable_depth_to_pointcloud=false and send_rectify=false in this launch."
+
+table_board:
+  dictionary: DICT_APRILTAG_16h5
+  tag_size_m: 0.072
+  board_size_m: [0.400, 0.300]
+  tag_ids: [0, 1, 2]
+  tag_centers_m:
+    "0": [0.140, -0.100]
+    "1": [0.140, 0.000]
+    "2": [0.140, 0.100]
+  table_yaw_deg: -90.0
+  bucket_yaw_deg: 0.0
+  board_from_bucket_m: 0.075
+  tag_plane_offset_m: -0.0005
+  fixed_tag_id: 1
+  min_side_px: 8.0
+  max_reprojection_px: 3.0
+  source: calibration/t800_bucket_vision_v2/bucket_vision/table_bucket_tags.py
+
+head_feedback:
+  url: http://192.168.0.163:18778/head
+  observed: {q: [0.0, 0.0], v: [0.0, 0.0], v_sdk: [0.0, 0.0], sequence: 6147}
+
+last_apriltag_sample:
+  valid: true
+  source: apriltag_table_board
+  tag_ids: [1]
+  fixed_tag_id: 1
+  estimation_mode: fixed_single_tag
+  corner_detector: native_apriltag
+  processing_image_size: [640, 544]
+  native_image_size: [640, 544]
+  reprojection_rms_px: 0.0668
+  reprojection_max_px: 0.0693
+  frame_id: LINK_WAIST_YAW
+  head_pitch_source: floor_plane
+  floor_fit: {inliers: 8420, pitch: 0.523}
+  board_tilt_deg: 3.01
+  orientation_source: fixed_table_tag_pnp
+  handle_frame: yaw_only
+  candidate_only: true
+  grasp_ready: false
+  metric_accuracy_verified: false
+  note: "Earlier in the same session the same topic reported valid:false with TAG_NOT_UNIQUE_OR_MISSING; the layout was unchanged, so treat visibility as pose-dependent."

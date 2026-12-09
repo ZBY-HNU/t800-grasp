@@ -1,0 +1,134 @@
+{
+  "dictionary": "DICT_APRILTAG_16h5",
+  "tag_size_m": 0.1,
+  "quiet_zone_m": 0.016666666666666666,
+  "patch_size_m": 0.13333333333333333,
+  "table_frame": "/World/Table2",
+  "table_size_m": [
+    1.5,
+    0.6
+  ],
+  "table_top_z_m": 0.8,
+  "tag_plane_z_m": 0.8005,
+  "measured": false,
+  "min_side_px": 8.0,
+  "max_reprojection_px": 3.0,
+  "ambiguity_gap_px": 0.02,
+  "T_board_grasp": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_wrist_grasp": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tags": [
+    {
+      "id": 0,
+      "center_xy_m": [
+        -0.6,
+        0.2
+      ],
+      "yaw_deg": 0.0,
+      "size_m": 0.1
+    },
+    {
+      "id": 1,
+      "center_xy_m": [
+        -0.6,
+        -0.2
+      ],
+      "yaw_deg": 0.0,
+      "size_m": 0.1
+    },
+    {
+      "id": 2,
+      "center_xy_m": [
+        -0.2,
+        0.2
+      ],
+      "yaw_deg": 0.0,
+      "size_m": 0.1
+    },
+    {
+      "id": 3,
+      "center_xy_m": [
+        -0.2,
+        -0.2
+      ],
+      "yaw_deg": 0.0,
+      "size_m": 0.1
+    }
+  ],
+  "T_table_board": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.8005
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tag_family_note": "Tag ids 0/1 are the near pair (x=-0.60), 2/3 the far pair (x=-0.20); odd ids are on -y. The four centres form a 0.40 m square in the near half of the table. All tags share yaw 0 in the table frame."
+}

@@ -1,0 +1,57 @@
+# Read-only capture from the real T800 Pro (2026-11-27).
+# Topic: /manifold/ODIN2/device0/camera0/camera_info
+# Source: ros2 topic echo --once, recorded verbatim.
+# NOTE: distortion_model/d is the driver's equidistant approximation.
+# The perception stack (table_board_camera) uses the factory FishPoly model
+# from calibration/t800_bucket_vision_v2/factory_camera.yaml (cam_0_640_544).
+header:
+  frame_id: device0/camera0
+height: 544
+width: 640
+distortion_model: equidistant
+d:
+  - 0.40826682382435725
+  - -0.1535771108258037
+  - 0.026164741300252866
+  - -0.0009531677604285903
+k:
+  - 232.564154
+  - 0.0
+  - 322.970387
+  - 0.0
+  - 232.5497375
+  - 258.2733335
+  - 0.0
+  - 0.0
+  - 1.0
+r:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+p:
+  - 232.564154
+  - 0.0
+  - 322.970387
+  - 0.0
+  - 0.0
+  - 232.5497375
+  - 258.2733335
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+binning_x: 0
+binning_y: 0
+roi:
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: false

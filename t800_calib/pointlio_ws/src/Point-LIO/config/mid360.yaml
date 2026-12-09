@@ -1,0 +1,59 @@
+common:
+    lid_topic:  "/livox/lidar"
+    imu_topic:  "/livox/imu"
+    con_frame: false
+    con_frame_num: 1
+    cut_frame: false
+    cut_frame_time_interval: 0.1
+    time_diff_lidar_to_imu: 0.0
+
+preprocess:
+    lidar_type: 1          # 1 = Livox CustomMsg (bag 是 livox_ros_driver2/CustomMsg，md5 兼容)
+    scan_line: 4           # Mid-360: line 0..3
+    timestamp_unit: 1      # 仅对 PointCloud2 输入生效
+    blind: 1.0
+
+mapping:
+    imu_en: true
+    extrinsic_est_en: false
+    imu_time_inte: 0.005   # IMU 200Hz（bag 实测确认）
+    lidar_time_inte: 0.1   # LiDAR 10Hz（bag 实测确认）
+    satu_acc: 3.0          # acc 单位为 g（bag 实测静止段均值 ~0.99g）
+    satu_gyro: 35
+    acc_norm: 1.0          # 1.0 for g as unit, 9.81 for m/s^2
+    lidar_meas_cov: 0.01
+    acc_cov_output: 500
+    gyr_cov_output: 1000
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    imu_meas_acc_cov: 0.1
+    imu_meas_omg_cov: 0.1
+    gyr_cov_input: 0.01
+    acc_cov_input: 0.1
+    plane_thr: 0.1
+    match_s: 81
+    # ===== NV-LIO 楼梯场景优化移植 =====
+    normal_gate_en: true       # 查询点法向 vs 匹配平面法向 夹角门限(防楼梯间跨面错配)
+    normal_gate_cos: 0.707     # cos(45°),法向夹角超过 45° 剔除该对应
+    degeneracy_en: true        # 匹配法向 PCA 退化检测(NV-LIO Eq.8-10)
+    degeneracy_eig_thr: 0.01   # 最小特征值 < 0.01 判退化
+    degeneracy_inflate: 40.0   # 退化方向测量噪声放大的上限倍数
+    ivox_grid_resolution: 2.0
+    gravity: [0.0, 0.0, -9.810]
+    gravity_init: [0.0, 0.0, -9.810]
+    extrinsic_T: [ 0.011, 0.02329, -0.04412 ]   # Mid-360（分支 avia.yaml 注释值）
+    extrinsic_R: [ 1, 0, 0,
+                   0, 1, 0,
+                   0, 0, 1 ]
+
+odometry:
+    publish_odometry_without_downsample: false
+
+publish:
+    path_en: true
+    scan_publish_en: true
+    scan_bodyframe_pub_en: false
+
+pcd_save:
+    pcd_save_en: true      # 结束时保存 PCD 到包源码目录 PCD/scans.pcd
+    interval: -1           # 所有帧存进一个 pcd

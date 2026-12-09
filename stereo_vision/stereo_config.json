@@ -1,0 +1,617 @@
+{
+  "source": {
+    "urdf": "t800pro_43dof/urdf/serial_t800pro.urdf",
+    "scene": "bucket_task_usd/bucket_task_scene_table.usda",
+    "rig_usda": "vision_grasp_scene.usda",
+    "rig_usd": "stereo_vision/t800pro_odin2_stereo.usd",
+    "factory_camera": "t800_calib/t800_bucket_vision_v2/factory_camera.yaml",
+    "validated_extrinsics": "t800_calib/t800_bucket_vision_v2/camera_base_extrinsic_validated.json"
+  },
+  "calibration_status": {
+    "extrinsics": "validated_T_head_cam + factory_T_cl_cr",
+    "intrinsics": "factory_fishpoly_fit_to_opencv_fisheye",
+    "distortion": "opencv_fisheye_fit",
+    "factory_camera": "t800_calib/t800_bucket_vision_v2/factory_camera.yaml",
+    "validated_extrinsics": "t800_calib/t800_bucket_vision_v2/camera_base_extrinsic_validated.json"
+  },
+  "rig": {
+    "head_link": "/World/RobotMount/Robot/LINK_HEAD_YAW",
+    "head_yaw_to_o2s_imu": {
+      "xyz": [
+        0.051259,
+        -0.02988,
+        0.031395
+      ],
+      "rpy": [
+        0.0,
+        0.13963,
+        0.0
+      ],
+      "quat_wxyz": [
+        0.9975639226093718,
+        0.0,
+        0.06975829920664162,
+        0.0
+      ]
+    },
+    "o2s_imu_to_left_rgb": {
+      "xyz": [
+        0.04634704916053918,
+        0.06342165164055451,
+        0.047668723995605886
+      ],
+      "quat_wxyz": [
+        -0.48914066397554573,
+        0.5208316938586351,
+        -0.514473543307861,
+        0.47412311771749904
+      ],
+      "matrix": [
+        [
+          0.021048484964185807,
+          -0.07208246079998813,
+          0.9971765541396024,
+          0.04634704916053918
+        ],
+        [
+          -0.9997340472259609,
+          0.007883231836366779,
+          0.02167232043445833,
+          0.06342165164055451
+        ],
+        [
+          -0.009423168146233576,
+          -0.997367521779626,
+          -0.07189736018280186,
+          0.047668723995605886
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "o2s_imu_to_right_rgb": {
+      "xyz": [
+        0.04995169849540096,
+        0.012900964542836322,
+        0.047787939544640515
+      ],
+      "quat_wxyz": [
+        -0.4900347283957163,
+        0.5198920092171491,
+        -0.5139868633069602,
+        0.47475864190782746
+      ],
+      "matrix": [
+        [
+          0.02084347685363124,
+          -0.0691389139887915,
+          0.9973896876727429,
+          0.04995169849540096
+        ],
+        [
+          -0.999732020210909,
+          0.00863329007901321,
+          0.021490894100088226,
+          0.012900964542836322
+        ],
+        [
+          -0.010096146277985883,
+          -0.9975693182189709,
+          -0.06894036938432986,
+          0.047787939544640515
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "T_head_cam_left": [
+      [
+        0.019532146150771857,
+        -0.21019126801521376,
+        0.9774651534028731,
+        0.10378935615616453
+      ],
+      [
+        -0.9997340472259609,
+        0.007883231836366779,
+        0.02167232043445833,
+        0.033541651640554504
+      ],
+      [
+        -0.0122609169291956,
+        -0.9776285007639512,
+        -0.20998139062803803,
+        0.07214936044603319
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_head_cam_right": [
+      [
+        0.01923547037698257,
+        -0.20730445446614018,
+        0.9780877569222844,
+        0.10737551548513724
+      ],
+      [
+        -0.999732020210909,
+        0.00863329007901321,
+        0.021490894100088226,
+        -0.01697903545716368
+      ],
+      [
+        -0.012898812983781698,
+        -0.9782380064370367,
+        -0.20708284179408445,
+        0.07176573244695977
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_cl_cr": [
+      [
+        1.0,
+        -0.000686,
+        0.000158,
+        0.050582
+      ],
+      [
+        0.000686,
+        0.999995,
+        -0.002966,
+        -0.000777
+      ],
+      [
+        -0.000156,
+        0.002966,
+        0.999996,
+        0.002491
+      ],
+      [
+        -0.0,
+        0.0,
+        -0.0,
+        1.0
+      ]
+    ],
+    "T_cam_lidar": [
+      [
+        -0.001673895,
+        -0.999920995,
+        -0.012457997,
+        0.015889433
+      ],
+      [
+        -0.001988375,
+        0.012461318,
+        -0.999920378,
+        0.024535921
+      ],
+      [
+        0.999996622,
+        -0.001648991,
+        -0.002009077,
+        -0.009048966
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_cam1_lidar": [
+      [
+        -0.001831223,
+        -0.999911688,
+        -0.013144088,
+        -0.034673374
+      ],
+      [
+        0.000978878,
+        0.013141853,
+        -0.999913529,
+        0.025302367
+      ],
+      [
+        0.999997433,
+        -0.001843963,
+        0.00095462,
+        -0.011620469
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_head_lidar": [
+      [
+        0.9778470958263435,
+        -0.02376169448590098,
+        0.2079673979899188,
+        0.09009742559753493
+      ],
+      [
+        0.023330022227238564,
+        0.999717561234995,
+        0.004528538242935877,
+        0.01765375474214802
+      ],
+      [
+        -0.20801626575315077,
+        0.0004236660448838882,
+        0.9781252752761235,
+        0.04986764023030126
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lidar_path": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_LIDAR",
+    "lidar_probe_path": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_LIDAR/DepthProbe/Camera_LidarDepth",
+    "camera_paths": {
+      "left": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_LEFT_RGB/Camera_Left",
+      "right": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_RIGHT_RGB/Camera_Right"
+    }
+  },
+  "camera": {
+    "model": "Odin2 FishPoly -> OpenCV fisheye fit",
+    "resolution": [
+      640,
+      544
+    ],
+    "device_stream": {
+      "width": 640,
+      "height": 544,
+      "format": "mjpeg",
+      "fps": 30.0
+    },
+    "fps": 30.0,
+    "baseline_m": 0.05064925995510695,
+    "fov_deg": {
+      "h": 121.0,
+      "v": 90.0,
+      "d": 151.0
+    },
+    "projection": "opencvFisheye",
+    "left": {
+      "fx": 234.50455681371756,
+      "fy": 234.50455681371756,
+      "k1": -0.09346362188211557,
+      "k2": 0.26948198706302423,
+      "k3": 0.1928641093565988,
+      "k4": -0.10087899939683263,
+      "fit_rms_px": 0.22130069489837306,
+      "fit_max_px": 0.8605597666779659,
+      "theta_max_rad": 1.2337778808872353,
+      "fit_monotonic_constrained": true,
+      "fit_monotonic_angle_deg": 85.0,
+      "cx": 322.970387,
+      "cy": 258.2733335,
+      "fx_factory": 232.564154,
+      "fy_factory": 232.5497375,
+      "skew": -0.0266745,
+      "fishpoly": {
+        "k2": 0.040993,
+        "k3": 0.16909,
+        "k4": 0.535968,
+        "k5": -0.738377,
+        "k6": 0.31604,
+        "k7": -0.043769,
+        "p1": 0.0,
+        "p2": 0.0,
+        "max_incident_angle_deg": 120.0
+      },
+      "resolution": [
+        640,
+        544
+      ]
+    },
+    "right": {
+      "fx": 235.2978712668652,
+      "fy": 235.2978712668652,
+      "k1": -0.15349292944177528,
+      "k2": 0.40026476966030544,
+      "k3": 0.0933343691803527,
+      "k4": -0.07882853718572572,
+      "fit_rms_px": 0.40518674221184053,
+      "fit_max_px": 1.7650531349913763,
+      "theta_max_rad": 1.2366486064872175,
+      "fit_monotonic_constrained": true,
+      "fit_monotonic_angle_deg": 85.0,
+      "cx": 316.309637,
+      "cy": 266.9453115,
+      "fx_factory": 231.772142,
+      "fy_factory": 231.812538,
+      "skew": 0.0389095,
+      "fishpoly": {
+        "k2": 0.038352,
+        "k3": 0.156853,
+        "k4": 0.614332,
+        "k5": -0.888826,
+        "k6": 0.441736,
+        "k7": -0.082021,
+        "p1": 0.0,
+        "p2": 0.0,
+        "max_incident_angle_deg": 120.0
+      },
+      "resolution": [
+        640,
+        544
+      ]
+    },
+    "horizontal_aperture_mm": 20.955,
+    "vertical_aperture_mm": 17.811749999999996,
+    "clipping_m": [
+      0.05,
+      100.0
+    ],
+    "frame_convention": "ros_optical (x right, y down, z forward)",
+    "usd_camera_rotation_from_optical": "180 deg about X"
+  },
+  "alternate_resolution_1280x1088": {
+    "resolution": [
+      1280,
+      1088
+    ],
+    "left": {
+      "fx": 469.00910842643236,
+      "fy": 469.00910842643236,
+      "k1": -0.09346356353578762,
+      "k2": 0.269481894869591,
+      "k3": 0.1928641693104779,
+      "k4": -0.10087901183466137,
+      "fit_rms_px": 0.4426013897680927,
+      "fit_max_px": 1.721118430966385,
+      "theta_max_rad": 1.2337778808872353,
+      "fit_monotonic_constrained": true,
+      "fit_monotonic_angle_deg": 85.0,
+      "cx": 645.940774,
+      "cy": 516.546667,
+      "fx_factory": 465.128308,
+      "fy_factory": 465.099475,
+      "skew": -0.053349,
+      "fishpoly": {
+        "k2": 0.040993,
+        "k3": 0.16909,
+        "k4": 0.535968,
+        "k5": -0.738377,
+        "k6": 0.31604,
+        "k7": -0.043769,
+        "p1": 0.0,
+        "p2": 0.0,
+        "max_incident_angle_deg": 120.0
+      },
+      "resolution": [
+        1280,
+        1088
+      ]
+    },
+    "right": {
+      "fx": 470.59570722107765,
+      "fy": 470.59570722107765,
+      "k1": -0.15349255541573611,
+      "k2": 0.4002641968776994,
+      "k3": 0.0933347341455693,
+      "k4": -0.07882861216346002,
+      "fit_rms_px": 0.8103734843294688,
+      "fit_max_px": 3.5301105060967757,
+      "theta_max_rad": 1.2366486064872175,
+      "fit_monotonic_constrained": true,
+      "fit_monotonic_angle_deg": 85.0,
+      "cx": 632.619274,
+      "cy": 533.890623,
+      "fx_factory": 463.544284,
+      "fy_factory": 463.625076,
+      "skew": 0.077819,
+      "fishpoly": {
+        "k2": 0.038352,
+        "k3": 0.156853,
+        "k4": 0.614332,
+        "k5": -0.888826,
+        "k6": 0.441736,
+        "k7": -0.082021,
+        "p1": 0.0,
+        "p2": 0.0,
+        "max_incident_angle_deg": 120.0
+      },
+      "resolution": [
+        1280,
+        1088
+      ]
+    }
+  },
+  "lidar": {
+    "model": "Odin2 dToF -> depth-probe resampled cloud",
+    "frame_id": "lidar",
+    "frame_convention": "x forward, y left, z up",
+    "resolution": [
+      256,
+      192
+    ],
+    "fps": 10.0,
+    "fov_deg": {
+      "h": 130.4,
+      "v": 89.3
+    },
+    "range_m": [
+      0.2,
+      30.0
+    ],
+    "T_cam_lidar": [
+      [
+        -0.001673895,
+        -0.999920995,
+        -0.012457997,
+        0.015889433
+      ],
+      [
+        -0.001988375,
+        0.012461318,
+        -0.999920378,
+        0.024535921
+      ],
+      [
+        0.999996622,
+        -0.001648991,
+        -0.002009077,
+        -0.009048966
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_cam1_lidar": [
+      [
+        -0.001831223,
+        -0.999911688,
+        -0.013144088,
+        -0.034673374
+      ],
+      [
+        0.000978878,
+        0.013141853,
+        -0.999913529,
+        0.025302367
+      ],
+      [
+        0.999997433,
+        -0.001843963,
+        0.00095462,
+        -0.011620469
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_head_lidar": [
+      [
+        0.9778470958263435,
+        -0.02376169448590098,
+        0.2079673979899188,
+        0.09009742559753493
+      ],
+      [
+        0.023330022227238564,
+        0.999717561234995,
+        0.004528538242935877,
+        0.01765375474214802
+      ],
+      [
+        -0.20801626575315077,
+        0.0004236660448838882,
+        0.9781252752761235,
+        0.04986764023030126
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "consistency_max": 8.375201400998879e-10,
+    "angular_grid": {
+      "shape": [
+        192,
+        256
+      ],
+      "azimuth_deg": [
+        -65.2,
+        65.2
+      ],
+      "elevation_deg": [
+        44.65,
+        -44.65
+      ],
+      "order": "row-major, elevation descending (top row first), azimuth ascending"
+    },
+    "probe": {
+      "frame_path": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_LIDAR/DepthProbe",
+      "camera_path": "/World/RobotMount/Robot/LINK_HEAD_YAW/LINK_O2S_IMU/LINK_O2S_LIDAR/DepthProbe/Camera_LidarDepth",
+      "resolution": [
+        960,
+        720
+      ],
+      "intrinsics": {
+        "fx": 400.0,
+        "fy": 400.0,
+        "cx": 480.0,
+        "cy": 360.0,
+        "k1": 0.0,
+        "k2": 0.0,
+        "k3": 0.0,
+        "k4": 0.0
+      },
+      "T_lidar_optical": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "notes": [
+    "Extrinsics use the validated T_head_cam (camera0) and factory T_cl_cr (left->right).",
+    "Intrinsics are the factory Odin2 FishPoly parameters, fitted to Isaac Sim's OpenCV fisheye model.",
+    "FishPoly coefficients k2..k7 are not the same as OpenCV fisheye k1..k4; the fit residuals are recorded per camera.",
+    "The RGB link frames are calibrated ROS optical frames; the USD Camera prim is rotated 180 deg about X.",
+    "The primary resolution matches the real driver stream (640x544 MJPEG); the 1280x1088 factory entry is kept as an alternate.",
+    "The real ROS camera_info publishes an equidistant D that is a driver approximation; perception uses the factory FishPoly model fitted here.",
+    "Factory Tcl_0/Tcl_1 are camera<-lidar transforms; both chains give the same T_head_lidar (consistency recorded above).",
+    "The dToF cloud is produced by rendering depth from a probe camera at the lidar pose and resampling the measured 256x192 angular grid; it is not an RTX LiDAR model.",
+    "Real cloud/raw is an unstructured PointCloud2 with float32 xyz in the lidar frame; the sim cloud is exported in the same frame and layout."
+  ],
+  "capture": {
+    "multi_gpu": false,
+    "hide_head_occluder": true,
+    "head_occluder_paths": [
+      "/World/RobotMount/Robot/LINK_HEAD_YAW/visuals",
+      "/World/RobotMount/Robot/LINK_HEAD_YAW/collisions",
+      "/World/RobotMount/Robot/LINK_HEAD_PITCH/visuals",
+      "/World/RobotMount/Robot/LINK_HEAD_PITCH/collisions"
+    ],
+    "antialiasing": "TAA",
+    "dlss_mode": "Quality",
+    "disable_dof": true,
+    "note": "The head shell encloses the Odin2 lens positions; hide it for ego-view RGB/depth captures. Capture also sets fStop=0 to avoid close-range defocus blur."
+  }
+}

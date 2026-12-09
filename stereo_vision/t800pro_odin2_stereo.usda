@@ -1,0 +1,167 @@
+#usda 1.0
+(
+    customLayerData = {
+        double "odin2:baseline_m" = 0.05064925995510695
+        string "odin2:extrinsics_source" = "/home/aris/grasp_bucket/t800_calib/t800_bucket_vision_v2/camera_base_extrinsic_validated.json"
+        double "odin2:fishpoly_fit_rms_px_left" = 0.22130069489837306
+        double "odin2:fishpoly_fit_rms_px_right" = 0.40518674221184053
+        string "odin2:intrinsics_source" = "/home/aris/grasp_bucket/t800_calib/t800_bucket_vision_v2/factory_camera.yaml"
+        double "odin2:lidar_consistency_max" = 8.375201400998879e-10
+        int2 "odin2:lidar_resolution" = (256, 192)
+        int2 "odin2:resolution" = (640, 544)
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @../bucket_task_usd/bucket_task_scene_table.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "RobotMount"
+    {
+        over "Robot"
+        {
+            over "LINK_HEAD_YAW"
+            {
+                def Xform "LINK_O2S_IMU"
+                {
+                    quatf xformOp:orient = (0.9975639, 0, 0.069758296, 0)
+                    double3 xformOp:translate = (0.051259, -0.02988, 0.031395)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def Xform "LINK_O2S_LEFT_RGB"
+                    {
+                        quatf xformOp:orient = (-0.48914066, 0.5208317, -0.51447356, 0.47412312)
+                        double3 xformOp:translate = (0.04634704916053918, 0.06342165164055451, 0.047668723995605886)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                        def Camera "Camera_Left"
+                        {
+                            float2 clippingRange = (0.05, 100)
+                            float focalLength = 7.678192
+                            float focusDistance = 1
+                            float fStop = 4
+                            float horizontalAperture = 20.955
+                            custom float odin2:baseline_m = 0.05064926
+                            custom string odin2:cam_serial = "O2S-P060300004"
+                            custom float odin2:fishpoly_fit_max_px = 0.86055976
+                            custom float odin2:fishpoly_fit_rms_px = 0.22130069
+                            custom float odin2:fov_d_deg = 151
+                            custom float odin2:fov_h_deg = 121
+                            custom float odin2:fov_v_deg = 90
+                            custom float odin2:fps = 30
+                            custom string odin2:frame_convention = "ros_optical"
+                            custom string odin2:model = "Odin2"
+                            custom string odin2:projection = "opencvFisheye"
+                            custom int2 odin2:resolution = (640, 544)
+                            custom token omni:lensdistortion:model = "opencvFisheye"
+                            custom float omni:lensdistortion:opencvFisheye:cx = 322.9704
+                            custom float omni:lensdistortion:opencvFisheye:cy = 258.27335
+                            custom float omni:lensdistortion:opencvFisheye:fx = 234.50456
+                            custom float omni:lensdistortion:opencvFisheye:fy = 234.50456
+                            custom float omni:lensdistortion:opencvFisheye:k1 = -0.09346362
+                            custom float omni:lensdistortion:opencvFisheye:k2 = 0.269482
+                            custom float omni:lensdistortion:opencvFisheye:k3 = 0.1928641
+                            custom float omni:lensdistortion:opencvFisheye:k4 = -0.100879
+                            token projection = "perspective"
+                            uniform token stereoRole = "left"
+                            float verticalAperture = 17.81175
+                            quatf xformOp:orient = (0, 1, 0, 0)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                        }
+                    }
+
+                    def Xform "LINK_O2S_RIGHT_RGB"
+                    {
+                        quatf xformOp:orient = (-0.49003473, 0.51989204, -0.5139869, 0.47475865)
+                        double3 xformOp:translate = (0.04995169849540096, 0.012900964542836322, 0.047787939544640515)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                        def Camera "Camera_Right"
+                        {
+                            float2 clippingRange = (0.05, 100)
+                            float focalLength = 7.704167
+                            float focusDistance = 1
+                            float fStop = 4
+                            float horizontalAperture = 20.955
+                            custom float odin2:baseline_m = 0.05064926
+                            custom string odin2:cam_serial = "O2S-P060300004"
+                            custom float odin2:fishpoly_fit_max_px = 1.7650532
+                            custom float odin2:fishpoly_fit_rms_px = 0.40518674
+                            custom float odin2:fov_d_deg = 151
+                            custom float odin2:fov_h_deg = 121
+                            custom float odin2:fov_v_deg = 90
+                            custom float odin2:fps = 30
+                            custom string odin2:frame_convention = "ros_optical"
+                            custom string odin2:model = "Odin2"
+                            custom string odin2:projection = "opencvFisheye"
+                            custom int2 odin2:resolution = (640, 544)
+                            custom token omni:lensdistortion:model = "opencvFisheye"
+                            custom float omni:lensdistortion:opencvFisheye:cx = 316.30963
+                            custom float omni:lensdistortion:opencvFisheye:cy = 266.9453
+                            custom float omni:lensdistortion:opencvFisheye:fx = 235.29787
+                            custom float omni:lensdistortion:opencvFisheye:fy = 235.29787
+                            custom float omni:lensdistortion:opencvFisheye:k1 = -0.15349293
+                            custom float omni:lensdistortion:opencvFisheye:k2 = 0.40026477
+                            custom float omni:lensdistortion:opencvFisheye:k3 = 0.09333437
+                            custom float omni:lensdistortion:opencvFisheye:k4 = -0.078828536
+                            token projection = "perspective"
+                            uniform token stereoRole = "right"
+                            float verticalAperture = 17.81175
+                            quatf xformOp:orient = (0, 1, 0, 0)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                        }
+                    }
+
+                    def Xform "LINK_O2S_LIDAR"
+                    {
+                        quatf xformOp:orient = (0.99931836, -0.0018552822, 0.034951147, 0.011737856)
+                        double3 xformOp:translate = (0.03588947135404859, 0.04753375474214802, 0.02369826124213182)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                        def Xform "DepthProbe"
+                        {
+                            quatf xformOp:orient = (-0.5, 0.5, -0.5, 0.5)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                            def Camera "Camera_LidarDepth"
+                            {
+                                float2 clippingRange = (0.05, 100)
+                                float focalLength = 8.73125
+                                float focusDistance = 1
+                                float fStop = 0
+                                float horizontalAperture = 20.955
+                                custom float odin2:fps = 10
+                                custom string odin2:frame_convention = "ros_optical"
+                                custom string odin2:model = "Odin2 dToF depth probe"
+                                custom string odin2:projection = "opencvFisheye"
+                                custom int2 odin2:resolution = (960, 720)
+                                custom token omni:lensdistortion:model = "opencvFisheye"
+                                custom float omni:lensdistortion:opencvFisheye:cx = 480
+                                custom float omni:lensdistortion:opencvFisheye:cy = 360
+                                custom float omni:lensdistortion:opencvFisheye:fx = 400
+                                custom float omni:lensdistortion:opencvFisheye:fy = 400
+                                custom float omni:lensdistortion:opencvFisheye:k1 = 0
+                                custom float omni:lensdistortion:opencvFisheye:k2 = 0
+                                custom float omni:lensdistortion:opencvFisheye:k3 = 0
+                                custom float omni:lensdistortion:opencvFisheye:k4 = 0
+                                token projection = "perspective"
+                                uniform token stereoRole = "lidar_depth_probe"
+                                float verticalAperture = 15.71625
+                                quatf xformOp:orient = (0, 1, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:orient"]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

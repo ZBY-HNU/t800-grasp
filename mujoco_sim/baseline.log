@@ -1,0 +1,20 @@
+  saved output_baseline\0_wait_overview.png
+[  1.00 s] PERCEIVE tags=4 pos_err_mm=8.1 yaw_err_deg=0.12
+  saved output_baseline\1_perceive_overview.png
+[  1.00 s] HAND_OPEN 
+[  2.00 s] RAISE 
+  wrist pose error [mm / deg]: L 0.2 / 13.40 R 0.2 / 13.40
+[  4.50 s] APPROACH 
+  wrist pose error [mm / deg]: L 0.1 / 0.02 R 0.1 / 0.04
+[  8.44 s] PREGRASP 
+  wrist pose error [mm / deg]: L 0.0 / 0.04 R 0.0 / 0.04
+  saved output_baseline\2_pregrasp_overview.png
+[ 10.24 s] GRASP 
+  wrist pose error [mm / deg]: L 0.1 / 0.06 R 0.7 / 0.22
+  saved output_baseline\3_grasp_overview.png
+[ 11.96 s] HAND_CLOSE 
+[ 13.52 s] LIFT grasped_end_z=0.8000 weld=True contacts=4
+  wrist pose error [mm / deg]: L 4.4 / 3.76 R 5.0 / 3.84
+  saved output_baseline\4_lift_overview.png
+[ 17.52 s] DONE grasped_end_z=0.8000->0.8939 end_rise_m=0.094 wrist_err=L:0.0mm/0.02deg R:0.0mm/0.02deg
+  saved output_baseline\5_done_overview.png
